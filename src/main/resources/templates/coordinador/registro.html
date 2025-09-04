@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro Coordinador</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link href="/css/styles.css" rel="stylesheet" th:href="@{/css/styless.css}">
+    <link rel="stylesheet" th:href="@{/styles.css}">
+    <!-- Añade íconos de Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+</head>
+<body>
+    <!-- Header with government logo and language options -->
+    <header class="government-header">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-md-6">
+                    <a href="/" class="gov-logo">
+                        <img src="/logo-gov-co.png" alt="GOV.CO">
+                    </a>
+                </div>
+                <div class="col-md-6 text-right">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ICFES Logo and Search Bar -->
+    <div class="icfes-header">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <a href="/" class="icfes-logo">
+                        <img src="/logo-icfes.svg" alt="ICFES">
+                    </a>
+                </div>
+                <div class="col-md-6">
+                    <div class="search-container">
+                        <div class="input-group">
+                            <div class="input-group-append">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation Menu -->
+    <nav class="main-nav">
+        <div class="container">
+            <ul class="nav-menu">
+                <li>
+                    <a href="/"><i class="fa fa-home"></i> Inicio</a>
+                </li>
+                <li>
+                    <a href="/coordinador/login"><i class="fa fa-user-tie"></i> Iniciar Sesión como Coordinador</a>
+                </li>
+                <li>
+                    <a href="/estudiante/login"><i class="fa fa-users"></i> Iniciar Sesión como Estudiante</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content Section -->
+    <div class="main-content">
+        <div class="container">
+            <div class="content-wrapper">
+                <div class="page-header">
+                    <h1 class="page-title">Registro Coordinador</h1>
+                    <p class="page-subtitle">Completa el formulario para crear tu cuenta</p>
+                </div>
+                
+                <div class="row justify-content-center">
+                    <div class="col-md-8 col-lg-6">
+                        <!-- Card for the registration form -->
+                        <div class="fancy-card card-hover-shadow">
+                            <div th:if="${error}" class="alert alert-danger" role="alert">
+                                <i class="fas fa-exclamation-circle mr-2"></i>
+                                <span th:text="${error}"></span>
+                            </div>
+                            
+                            <form th:action="@{/coordinador/registro}" th:object="${coordinador}" method="post">
+                                <div class="form-group">
+                                    <label for="tipoDocumento"><i class="fas fa-id-card mr-2"></i>Tipo de Documento:</label>
+									<select th:field="*{tipoDocumento}" class="form-control" id="tipoDocumento" required>
+									    <option value="">-- Seleccione un tipo --</option>
+									    <option value="CC">Cédula de Ciudadanía (CC)</option>
+									    <option value="TI">Tarjeta de Identidad (TI)</option>
+									    <option value="TE">Tarjeta de Extranjería (TE)</option>
+									</select>                                </div>
+                                <div class="form-group">
+                                    <label for="documento"><i class="fas fa-id-badge mr-2"></i>Documento:</label>
+                                    <input type="text" th:field="*{documento}" class="form-control" id="documento" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="primerNombre"><i class="fas fa-user mr-2"></i>Primer Nombre:</label>
+                                    <input type="text" th:field="*{primerNombre}" class="form-control" id="primerNombre" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="segundoNombre"><i class="fas fa-user mr-2"></i>Segundo Nombre:</label>
+                                    <input type="text" th:field="*{segundoNombre}" class="form-control" id="segundoNombre">
+                                </div>
+                                <div class="form-group">
+                                    <label for="primerApellido"><i class="fas fa-user mr-2"></i>Primer Apellido:</label>
+                                    <input type="text" th:field="*{primerApellido}" class="form-control" id="primerApellido" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="segundoApellido"><i class="fas fa-user mr-2"></i>Segundo Apellido:</label>
+                                    <input type="text" th:field="*{segundoApellido}" class="form-control" id="segundoApellido">
+                                </div>
+                                <div class="form-group">
+                                    <label for="email"><i class="fas fa-envelope mr-2"></i>Email:</label>
+                                    <input type="email" th:field="*{email}" class="form-control" id="email" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="telefono"><i class="fas fa-phone mr-2"></i>Teléfono:</label>
+                                    <input type="text" th:field="*{telefono}" class="form-control" id="telefono">
+                                </div>
+                                <div class="form-group">
+                                    <label for="tituloProfesional"><i class="fas fa-graduation-cap mr-2"></i>Título Profesional:</label>
+                                    <input type="text" th:field="*{tituloProfesional}" class="form-control" id="tituloProfesional" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="areaEspecializacion"><i class="fas fa-briefcase mr-2"></i>Área de Especialización:</label>
+                                    <input type="text" th:field="*{areaEspecializacion}" class="form-control" id="areaEspecializacion" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="usuario"><i class="fas fa-user-circle mr-2"></i>Usuario:</label>
+                                    <input type="text" th:field="*{usuario}" class="form-control" id="usuario" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="contraseña"><i class="fas fa-lock mr-2"></i>Contraseña:</label>
+                                    <input type="password" th:field="*{contraseña}" class="form-control" id="contraseña" required>
+                                </div>
+                                
+                                <div class="text-center mt-4">
+                                    <button type="submit" class="btn-fancy btn-shine">
+                                        <i class="fas fa-user-plus mr-2"></i>Registrarme
+                                    </button>
+                                </div>
+                            </form>
+                            
+                            <div class="mt-3 text-center">
+                                <a href="/coordinador/login" class="btn-secondari">
+                                    <i class="fas fa-sign-in-alt mr-2"></i>Volver al Login
+                                </a>
+                            </div>
+                        </div>
+                        
+                        <!-- Info Box -->
+                        <div class="info-box box-fade-in mt-4">
+                            <h4><i class="fas fa-info-circle mr-2"></i>Información</h4>
+                            <p>Completa todos los campos obligatorios para registrarte como coordinador. Si tienes problemas, contacta al soporte técnico.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="site-footer mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 text-center">
+                    <p>© 2025 ICFES - Instituto Colombiano para la Evaluación de la Educación</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts de Bootstrap -->
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.4/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+</html>

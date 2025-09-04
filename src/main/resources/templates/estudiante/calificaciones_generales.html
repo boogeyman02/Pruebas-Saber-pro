@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calificaciones Generales</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link href="/css/styles.css" rel="stylesheet" th:href="@{/css/styless.css}">
+    <link rel="stylesheet" th:href="@{/styles.css}">
+    <!-- Añade íconos de Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+</head>
+<body>
+    <!-- Header with government logo and language options -->
+    <header class="government-header">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-md-6">
+                    <a href="/" class="gov-logo">
+                        <img src="/logo-gov-co.png" alt="GOV.CO">
+                    </a>
+                </div>
+                <div class="col-md-6 text-right">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ICFES Logo and Search Bar -->
+    <div class="icfes-header">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <a href="/" class="icfes-logo">
+                        <img src="/logo-icfes.svg" alt="ICFES">
+                    </a>
+                </div>
+                <div class="col-md-6">
+                    <div class="search-container">
+                        <div class="input-group">
+                            <div class="input-group-append">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="container mt-5">
+        <h2>Calificaciones Generales</h2>
+        <p>Resultados de todos los estudiantes (última calificación)</p>
+        <div th:if="${error}" class="alert alert-danger" th:text="${error}"></div>
+
+
+		        <!-- Filtros de Ordenamiento -->
+		        <div class="mb-3">
+		            <form id="sortForm" class="form-inline">
+		                <label for="sortField" class="mr-2">Ordenar por:</label>
+		                <select id="sortField" class="form-control mr-2">
+		                    <option value="puntajeTotal">Puntaje Total</option>
+		                </select>
+		                <label for="sortOrder" class="mr-2">Orden:</label>
+		                <select id="sortOrder" class="form-control mr-2">
+		                    <option value="desc">Mayor a Menor</option>
+		                    <option value="asc">Menor a Mayor</option>
+		                </select>
+		                <button type="button" onclick="sortTable()" class="btn btn-primary">Aplicar</button>
+		            </form>
+		        </div>
+
+		        <!-- Tabla de Calificaciones -->
+		        <table class="table table-bordered table-striped" id="calificacionesTable">
+		            <thead>
+		                <tr>
+		                    <th>Nombre</th>
+		                    <th>Puntaje Total</th>
+		                    <th>Nivel Total</th>
+		                </tr>
+		            </thead>
+		            <tbody id="tableBody">
+		                <tr th:each="estudiante : ${estudiantes}"
+		                    th:if="${resultadosPorEstudiante != null and resultadosPorEstudiante.containsKey(estudiante?.id) and resultadosPorEstudiante[estudiante.id] != null and !resultadosPorEstudiante[estudiante.id].isEmpty() and resultadosPorEstudiante[estudiante.id][0] != null and resultadosPorEstudiante[estudiante.id][0].puntajeTotal != null}">
+		                    <td>
+		                        <span class="medal"></span>
+		                        <span th:text="${estudiante?.primerNombre ?: ''} + ' ' + ${estudiante?.primerApellido ?: ''} + (${estudiante?.segundoApellido != null ? ' ' + estudiante.segundoApellido : ''})"></span>
+		                    </td>
+		                    <td th:text="${resultadosPorEstudiante[estudiante.id][0].puntajeTotal}" class="puntajeTotal"></td>
+		                    <td th:text="${resultadosPorEstudiante[estudiante.id][0].nivelPuntaje ?: '-'}"></td>
+		                </tr>
+		            </tbody>
+		        </table>
+		    </div>
+
+		    <script>
+		        function sortTable() {
+		            const sortField = document.getElementById("sortField").value;
+		            const sortOrder = document.getElementById("sortOrder").value;
+		            const tbody = document.getElementById("tableBody");
+		            const rows = Array.from(tbody.getElementsByTagName("tr"));
+
+		            console.log('Sorting rows:', rows.length); // Debug log
+
+		            rows.sort((a, b) => {
+		                const aValue = parseFloat(a.querySelector(`.${sortField}`)?.textContent) || -1;
+		                const bValue = parseFloat(b.querySelector(`.${sortField}`)?.textContent) || -1;
+		                return sortOrder === "asc" ? aValue - bValue : bValue - aValue;
+		            });
+
+		            // Clear existing medals
+		            rows.forEach(row => {
+		                const medalSpan = row.querySelector('.medal');
+		                if (medalSpan) medalSpan.innerHTML = '';
+		            });
+
+		            // Limit to 10 rows and add medals for top 3
+		            tbody.innerHTML = "";
+		            rows.slice(0, 10).forEach((row, index) => {
+		                const medalSpan = row.querySelector('.medal');
+		                if (index === 0) {
+		                    medalSpan.innerHTML = '<i class="fas fa-medal medal-gold"></i>'; // Gold for 1st
+		                } else if (index === 1) {
+		                    medalSpan.innerHTML = '<i class="fas fa-medal medal-silver"></i>'; // Silver for 2nd
+		                } else if (index === 2) {
+		                    medalSpan.innerHTML = '<i class="fas fa-medal medal-bronze"></i>'; // Bronze for 3rd
+		                }
+		                tbody.appendChild(row);
+		            });
+		            console.log('Displayed rows:', rows.slice(0, 10).length); // Debug log
+		        }
+
+		        // Ordenar por puntajeTotal descendente por defecto al cargar
+		        document.addEventListener("DOMContentLoaded", function() {
+		            document.getElementById("sortField").value = "puntajeTotal";
+		            document.getElementById("sortOrder").value = "desc";
+		            sortTable();
+		        });
+		    </script>
+		</body>
+		</html>

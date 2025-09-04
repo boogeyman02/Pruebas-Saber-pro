@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Coordinador</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link href="/css/styles.css" rel="stylesheet" th:href="@{/css/styless.css}">
+    <link rel="stylesheet" th:href="@{/styles.css}">
+    <!-- Añade íconos de Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+</head>
+<body>
+    <!-- Header with government logo and language options -->
+    <header class="government-header">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-md-6">
+                    <a href="/" class="gov-logo">
+                        <img src="/logo-gov-co.png" alt="GOV.CO">
+                    </a>
+                </div>
+                <div class="col-md-6 text-right">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ICFES Logo and Search Bar -->
+    <div class="icfes-header">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <a href="/" class="icfes-logo">
+                        <img src="/logo-icfes.svg" alt="ICFES">
+                    </a>
+                </div>
+                <div class="col-md-6">
+                    <div class="search-container">
+                        <div class="input-group">
+                            <div class="input-group-append">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation Menu -->
+    <nav class="main-nav">
+        <div class="container">
+            <ul class="nav-menu">
+                <li>
+                    <a href="/coordinador/dashboard">
+                        <i class="fa fa-home"></i> Dashboard
+                    </a>
+                </li>
+                <li>
+                    <a th:href="@{/coordinador/calificaciones_generales}">
+                        <i class="fa fa-file"></i> Calificaciones Generales
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content Section -->
+    <div class="main-content">
+        <div class="container">
+            <div class="content-wrapper">
+                <div class="page-header">
+                    <h1 class="page-title">Dashboard Coordinador</h1>
+                    <p class="page-subtitle">Gestión de estudiantes y calificaciones</p>
+                </div>
+                
+                <div th:if="${error}" class="alert alert-danger" role="alert">
+                    <i class="fas fa-exclamation-circle mr-2"></i>
+                    <span th:text="${error}"></span>
+                </div>
+
+                <div class="info-box box-fade-in mb-4">
+                    <h4><i class="fas fa-tachometer-alt mr-2"></i>Panel de Control</h4>
+                    <p>Administra estudiantes y sus calificaciones desde aquí.</p>
+                </div>
+
+                <div class="mb-3">
+                    <a th:href="@{/coordinador/calificaciones_generales}" class="btn-fancy">
+                        <i class="fas fa-file-alt mr-2"></i>Ver Calificaciones Generales
+                    </a>
+                </div>
+
+                <h3 class="mb-4">Lista de Estudiantes</h3>
+                <div th:if="${estudiantes == null or estudiantes.isEmpty()}" class="alert alert-info">
+                    No hay estudiantes registrados.
+                </div>
+                <div th:unless="${estudiantes == null or estudiantes.isEmpty()}" class="table-responsive">
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr>
+                                <th>Tipo Documento</th>
+                                <th>Documento</th>
+                                <th>Nombre</th>
+                                <th>Email</th>
+                                <th>Opciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="estudiante : ${estudiantes}">
+                                <td th:text="${estudiante.tipoDocumento}"></td>
+                                <td th:text="${estudiante.documento}"></td>
+                                <td th:text="${estudiante.primerNombre} + ' ' + ${estudiante.primerApellido} + ${estudiante.segundoApellido != null ? ' ' + estudiante.segundoApellido : ''}"></td>
+                                <td th:text="${estudiante.email}"></td>
+                                <td>
+                                    <a th:href="@{/coordinador/calificar/{id}(id=${estudiante.id})}" class="btn-fanci btn-sm">
+                                        <i class="fas fa-edit mr-2 btn"></i>Calificar
+                                    </a>
+                                    <div th:if="${resultadosPorEstudiante.containsKey(estudiante.id)}">
+                                        <a th:href="@{/coordinador/ver/{id}(id=${estudiante.id})}" class="btn-fanci btn-sm btn">
+                                            <i class="fas fa-eye mr-2"></i>Ver Calificaciones
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="mt-4">
+                    <a href="/" class="btn-secondari">
+                        <i class="fas fa-sign-out-alt mr-2"></i>Cerrar Sesión
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="site-footer mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 text-center">
+                    <p>© 2025 ICFES - Instituto Colombiano para la Evaluación de la Educación</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts de Bootstrap -->
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.4/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+</html>

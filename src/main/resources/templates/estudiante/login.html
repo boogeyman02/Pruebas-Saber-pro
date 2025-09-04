@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Estudiante</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link href="/css/styles.css" rel="stylesheet" th:href="@{/css/styless.css}">
+    <link rel="stylesheet" th:href="@{/styles.css}">
+    <!-- Añade íconos de Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+</head>
+
+<body>
+    <!-- Header with government logo and language options -->
+    <header class="government-header">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-md-6">
+                    <a href="/" class="gov-logo">
+                        <img src="/logo-gov-co.png" alt="GOV.CO">
+                    </a>
+                </div>
+                <div class="col-md-6 text-right">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ICFES Logo and Search Bar -->
+    <div class="icfes-header">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <a href="/" class="icfes-logo">
+                        <img src="/logo-icfes.svg" alt="ICFES">
+                    </a>
+                </div>
+                <div class="col-md-6">
+                    <div class="search-container">
+                        <div class="input-group">
+                            <div class="input-group-append">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+	<!-- Navigation Menu -->
+	 <nav class="main-nav">
+	     <div class="container">
+	         <ul class="nav-menu">
+	             <li>
+	                 <a href="/"><i class="fa fa-home"></i> Inicio</a>
+	             </li>
+	             <li>
+	                 <a href="/coordinador/login"><i class="fa fa-user-tie"></i> Iniciar Sesión como Coordinador</a>
+	             </li>
+	             <li>
+	                 <a href="/estudiante/login"><i class="fa fa-users"></i> Iniciar Sesión como Estudiante</a>
+	             </li>
+	         </ul>
+	     </div>
+	 </nav>
+
+
+    <!-- Main Content Section -->
+    <div class="main-content">
+        <div class="container">
+            <div class="content-wrapper">
+                <div class="page-header">
+                    <h1 class="page-title">Login Estudiante</h1>
+                    <p class="page-subtitle">Ingresa tus credenciales para acceder a tu cuenta</p>
+                </div>
+                
+                <div class="row justify-content-center">
+                    <div class="col-md-8 col-lg-6">
+                        <!-- Card for the login form -->
+                        <div class="fancy-card card-hover-shadow">
+                            <div th:if="${error}" class="alert alert-danger" role="alert">
+                                <i class="fas fa-exclamation-circle mr-2"></i>
+                                <span th:text="${error}"></span>
+                            </div>
+                            
+                            <form th:action="@{/estudiante/login}" th:object="${estudiante}" method="post">
+                                <div class="form-group">
+                                    <label for="usuario"><i class="fas fa-user mr-2"></i>Usuario:</label>
+                                    <input type="text" th:field="*{usuario}" class="form-control" id="usuario" required>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="contraseña"><i class="fas fa-lock mr-2"></i>Contraseña:</label>
+                                    <input type="password" th:field="*{contraseña}" class="form-control" id="contraseña" required>
+                                </div>
+                                
+                                <div class="text-center mt-4">
+                                    <button type="submit" class="btn-fancy btn-shine">
+                                        <i class="fas fa-sign-in-alt mr-2"></i>Iniciar Sesión
+                                    </button>
+                                </div>
+                            </form>
+                            
+                            <div class="mt-4 text-center">
+                                <p>¿No tienes una cuenta?</p>
+                                <a href="/estudiante/registro" class="btn-3d">
+                                    <i class="fas fa-user-plus mr-2"></i>Registrarme como Estudiante
+                                </a>
+                            </div>
+                            
+                            <div class="mt-3 text-center">
+                                <a href="/" class="btn-secondari">
+                                    <i class="fas fa-home mr-2"></i>Volver al Inicio
+                                </a>
+                            </div>
+                        </div>
+                        
+                        <!-- Info Box -->
+                        <div class="info-box box-fade-in mt-4">
+                            <h4><i class="fas fa-info-circle mr-2"></i>Información</h4>
+                            <p>Si tienes problemas para iniciar sesión, por favor contacta al soporte técnico.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="site-footer mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 text-center">
+                    <p>© 2025 ICFES - Instituto Colombiano para la Evaluación de la Educación</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts de Bootstrap -->
+	<script>
+	        // Function to auto-fill credentials from URL parameters
+	        window.onload = function() {
+	            const urlParams = new URLSearchParams(window.location.search);
+	            const username = urlParams.get('username');
+	            const password = urlParams.get('password');
+	            console.log('URL Parameters:', { username, password }); // Debug log
+
+	            // Get the input fields
+	            const usernameInput = document.getElementById('usuario');
+	            const passwordInput = document.getElementById('contraseña');
+
+	            // Auto-fill the fields if credentials are present
+	            if (username && password && usernameInput && passwordInput) {
+	                usernameInput.value = username;
+	                passwordInput.value = password;
+	                // Fallback: Set attributes directly
+	                usernameInput.setAttribute('value', username);
+	                passwordInput.setAttribute('value', password);
+	                console.log('Fields filled:', {
+	                    usuario: usernameInput.value,
+	                    contraseña: passwordInput.value
+	                }); // Debug log
+	            } else {
+	                console.log('Missing credentials or input fields'); // Debug log
+	            }
+	        };
+	    </script>
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.4/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+</html>

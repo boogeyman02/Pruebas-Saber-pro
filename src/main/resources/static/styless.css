@@ -1,0 +1,626 @@
+/* Main Content Section Styles */
+.main-content {
+    padding: 50px 0;
+    background-color: #f9f9f9;
+    min-height: 500px;
+}
+
+.content-wrapper {
+    background-color: #fff;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    padding: 30px;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Page Header Styles */
+.page-header {
+    margin-bottom: 40px;
+    position: relative;
+    padding-bottom: 20px;
+}
+
+.page-header::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 80px;
+    height: 4px;
+    background: linear-gradient(90deg, #1565c0, #e91e63);
+    border-radius: 2px;
+    animation: expandWidth 1.5s ease-in-out;
+}
+
+@keyframes expandWidth {
+    from { width: 0; }
+    to { width: 80px; }
+}
+
+.page-title {
+    font-size: 32px;
+    color: #333;
+    margin-bottom: 15px;
+    font-weight: 700;
+}
+
+.page-subtitle {
+    font-size: 18px;
+    color: #666;
+    line-height: 1.6;
+}
+
+/* Card Grid Layout */
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+    margin-bottom: 40px;
+}
+
+/* Fancy Card Styles with Effects */
+.fancy-card {
+    background-color: #fff;
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.07);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+    text-align: center;
+    border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.fancy-card::before {
+    content: '';
+    position: absolute;
+    top: -10px;
+    right: -10px;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(233, 30, 99, 0.1) 0%, rgba(21, 101, 192, 0.05) 70%);
+    transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+    z-index: -1;
+}
+
+.fancy-card:hover::before {
+    width: 300px;
+    height: 300px;
+}
+
+.card-icon {
+    width: 70px;
+    height: 70px;
+    background: linear-gradient(135deg, #1565c0, #42a5f5);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 26px;
+    margin: 0 auto 20px;
+    transition: all 0.3s ease;
+    box-shadow: 0 7px 15px rgba(21, 101, 192, 0.3);
+}
+
+.fancy-card:hover .card-icon {
+    transform: scale(1.1) translateY(-5px);
+    box-shadow: 0 10px 20px rgba(21, 101, 192, 0.4);
+}
+
+.card-title {
+    font-size: 22px;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 15px;
+    transition: color 0.3s ease;
+}
+
+.card-text {
+    font-size: 16px;
+    color: #666;
+    margin-bottom: 25px;
+    line-height: 1.6;
+}
+
+/* Card Hover Effects */
+.card-hover-effect:hover {
+    transform: translateY(-15px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+}
+
+.card-hover-rotate:hover {
+    transform: rotate(2deg) translateY(-10px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+}
+
+.card-hover-scale:hover {
+    transform: scale(1.05);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+}
+
+.card-hover-shadow:hover {
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+}
+
+/* Button Styles with Effects */
+.btn-fancy {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 16px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(90deg, #1565c0, #42a5f5);
+    color: white;
+    transition: all 0.4s ease;
+    z-index: 1;
+    box-shadow: 0 5px 15px rgba(21, 101, 192, 0.25);
+}
+.btn-secondari {
+	padding-top: 100px;
+  padding: 12px 24px;
+  border: 2px solid #1565c0;
+  border-radius: 50px;
+  font-weight: 600;
+  font-size: 10px;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  background: transparent;
+  color: #1565c0;
+  transition: all 0.4s ease;
+  z-index: 1;
+  box-shadow: 0 3px 10px rgba(21, 101, 192, 0.15);
+}
+
+.btn-secondari:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(21, 101, 192, 0.25);
+  background: rgba(21, 101, 192, 0.08);
+}
+.btn-fancy:hover{
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(21, 101, 192, 0.4);
+}
+
+/* Shine Effect Button */
+.btn-shine::before {
+    content: '';
+    position: absolute;
+    top: -100%;
+    left: -100%;
+    width: 60px;
+    height: 100px;
+    background: rgba(255, 255, 255, 0.3);
+    transform: rotate(30deg);
+    transition: all 0.7s ease;
+}
+
+.btn-shine:hover::before {
+    left: 150%;
+    transition: all 0.7s ease;
+}
+
+/* Pulse Effect Button */
+.btn-pulse {
+    animation: none;
+}
+
+.btn-pulse:hover {
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(66, 165, 245, 0.7);
+    }
+    70% {
+        box-shadow: 0 0 0 15px rgba(66, 165, 245, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(66, 165, 245, 0);
+    }
+}
+
+/* Slide Effect Button */
+.btn-slide {
+    background: #1565c0;
+    z-index: 1;
+}
+
+.btn-slide::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 100%;
+    top: 0;
+    right: 0;
+    background: #42a5f5;
+    transition: width 0.3s ease;
+    z-index: -1;
+}
+
+.btn-slide:hover::after {
+    width: 100%;
+    left: 0;
+    right: auto;
+}
+
+/* Expand Effect Button */
+.btn-expand {
+    transition: all 0.3s ease;
+}
+
+.btn-expand:hover {
+    padding-right: 30px;
+    padding-left: 30px;
+}
+
+/* Glow Button */
+.btn-glow {
+    padding: 14px 28px;
+    border: none;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 16px;
+    cursor: pointer;
+    background: linear-gradient(90deg, #e91e63, #f48fb1);
+    color: white;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(233, 30, 99, 0.3);
+}
+
+.btn-glow:hover {
+    box-shadow: 0 5px 25px rgba(233, 30, 99, 0.6);
+    transform: translateY(-3px);
+}
+
+/* Featured Content Section */
+.featured-content {
+    display: flex;
+    align-items: center;
+    background: linear-gradient(135deg, #f5f9ff 0%, #f0f4f8 100%);
+    border-radius: 15px;
+    overflow: hidden;
+    margin-bottom: 40px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+}
+
+.featured-text {
+    padding: 40px;
+    flex: 1;
+}
+
+.featured-title {
+    font-size: 28px;
+    color: #333;
+    margin-bottom: 15px;
+    font-weight: 700;
+}
+
+.featured-image {
+    flex: 1;
+    overflow: hidden;
+    max-height: 300px;
+}
+
+.featured-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.featured-content:hover .featured-image img {
+    transform: scale(1.05);
+}
+
+/* Info Boxes */
+.info-boxes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+}
+
+.info-box {
+    background-color: #fff;
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    border-left: 4px solid #1565c0;
+    transition: all 0.3s ease;
+}
+
+.info-box h4 {
+    font-size: 18px;
+    margin-bottom: 10px;
+    color: #333;
+}
+
+.info-box p {
+    color: #666;
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+/* Info Box Animation Effects */
+.box-fade-in {
+    opacity: 0;
+    animation: fadeIn 1s forwards;
+    animation-delay: 0.2s;
+}
+
+.box-slide-up {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: slideUp 1s forwards;
+    animation-delay: 0.4s;
+}
+
+.box-slide-in {
+    opacity: 0;
+    transform: translateX(20px);
+    animation: slideIn 1s forwards;
+    animation-delay: 0.6s;
+}
+
+@keyframes fadeIn {
+    to { opacity: 1; }
+}
+
+@keyframes slideUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideIn {
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Hover Effects for Info Boxes */
+.info-box:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+}
+
+.box-fade-in:hover {
+    border-left-color: #e91e63;
+}
+
+.box-slide-up:hover {
+    border-left-color: #4caf50;
+}
+
+.box-slide-in:hover {
+    border-left-color: #ff9800;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 992px) {
+    .featured-content {
+        flex-direction: column;
+    }
+    
+    .featured-text, .featured-image {
+        width: 100%;
+    }
+    
+    .featured-image {
+        max-height: 250px;
+    }
+}
+
+@media (max-width: 768px) {
+    .page-title {
+        font-size: 28px;
+    }
+    
+    .content-wrapper {
+        padding: 20px;
+    }
+    
+    .fancy-card {
+        padding: 20px;
+    }
+    
+    .featured-text {
+        padding: 30px;
+    }
+    
+    .featured-title {
+        font-size: 24px;
+    }
+}
+
+@media (max-width: 576px) {
+    .page-title {
+        font-size: 24px;
+    }
+    
+    .page-subtitle {
+        font-size: 16px;
+    }
+    
+    .card-title {
+        font-size: 20px;
+    }
+    
+    .featured-text {
+        padding: 20px;
+    }
+    
+    .info-box {
+        padding: 15px;
+    }
+}
+
+/* Additional Card Styles */
+.gradient-card {
+    background: linear-gradient(135deg, #1565c0 0%, #42a5f5 100%);
+    color: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(21, 101, 192, 0.3);
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.gradient-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 40px rgba(21, 101, 192, 0.4);
+}
+
+.gradient-card::before {
+    content: '';
+    position: absolute;
+    width: 150px;
+    height: 150px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    top: -75px;
+    right: -75px;
+    transition: all 0.5s ease;
+}
+
+.gradient-card:hover::before {
+    transform: scale(1.5);
+}
+
+.gradient-card h3 {
+    font-size: 22px;
+    font-weight: 600;
+    margin-bottom: 15px;
+    position: relative;
+    z-index: 1;
+}
+
+.gradient-card p {
+    font-size: 16px;
+    line-height: 1.6;
+    margin-bottom: 20px;
+    position: relative;
+    z-index: 1;
+}
+
+/* Floating Action Button */
+.floating-btn {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, #e91e63, #f48fb1);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    box-shadow: 0 5px 15px rgba(233, 30, 99, 0.4);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    z-index: 100;
+}
+
+.floating-btn:hover {
+    transform: scale(1.1) rotate(10deg);
+    box-shadow: 0 8px 25px rgba(233, 30, 99, 0.6);
+}
+
+/* Bordered Card Style */
+.bordered-card {
+    background: #fff;
+    border-radius: 12px;
+    border: 2px dashed #1565c0;
+    padding: 25px;
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.bordered-card:hover {
+    border-style: solid;
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+/* 3D Button Effect */
+.btn-3d {
+    padding: 12px 24px;
+    background: #1565c0;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-weight: 600;
+    position: relative;
+    box-shadow: 0 6px 0 #0d47a1;
+    transition: all 0.1s ease;
+}
+
+.btn-3d:hover {
+    transform: translateY(2px);
+    box-shadow: 0 4px 0 #0d47a1;
+}
+
+.btn-3d:active {
+    transform: translateY(6px);
+    box-shadow: 0 0 0 #0d47a1;
+}
+
+/* Neon Button */
+.btn-neon {
+    padding: 12px 24px;
+    background: transparent;
+    color: #1565c0;
+    border: 2px solid #1565c0;
+    border-radius: 5px;
+    font-weight: 600;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.btn-neon:hover {
+    color: white;
+    background: #1565c0;
+    box-shadow: 0 0 10px #1565c0, 0 0 40px rgba(21, 101, 192, 0.3);
+}
+
+/* Ripple Effect on Buttons */
+.btn-ripple {
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-ripple::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    background-image: radial-gradient(circle, rgba(255, 255, 255, 0.3) 10%, transparent 10.01%);
+    background-repeat: no-repeat;
+    background-position: 50%;
+    transform: scale(10, 10);
+    opacity: 0;
+    transition: transform 0.5s, opacity 0.8s;
+}
+
+.btn-ripple:active::after {
+    transform: scale(0, 0);
+    opacity: 0.3;
+    transition: 0s;
+}

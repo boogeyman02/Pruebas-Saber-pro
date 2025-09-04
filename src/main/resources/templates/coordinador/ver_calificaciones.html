@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calificaciones del Estudiante</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link href="/css/styles.css" rel="stylesheet" th:href="@{/css/styless.css}">
+    <link rel="stylesheet" th:href="@{/styles.css}">
+    <!-- Añade íconos de Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+</head>
+<body>
+    <!-- Header with government logo and language options -->
+    <header class="government-header">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-md-6">
+                    <a href="/" class="gov-logo">
+                        <img src="/logo-gov-co.png" alt="GOV.CO">
+                    </a>
+                </div>
+                <div class="col-md-6 text-right">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ICFES Logo and Search Bar -->
+    <div class="icfes-header">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <a href="/" class="icfes-logo">
+                        <img src="/logo-icfes.svg" alt="ICFES">
+                    </a>
+                </div>
+                <div class="col-md-6">
+                    <div class="search-container">
+                        <div class="input-group">
+                            <div class="input-group-append">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation Menu -->
+    <nav class="main-nav">
+        <div class="container">
+            <ul class="nav-menu">
+                <li>
+                    <a th:href="@{/coordinador/dashboard}">
+                        <i class="fa fa-home"></i> Dashboard
+                    </a>
+                </li>
+                <li>
+                    <a th:href="@{/coordinador/calificaciones_generales}">
+                        <i class="fa fa-file"></i> Calificaciones Generales
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content Section -->
+    <div class="main-content">
+        <div class="container">
+            <div class="content-wrapper">
+                <div class="page-header">
+                    <h1 class="page-title">Calificaciones de Estudiante</h1>
+                    <p class="page-subtitle">Detalles y calificaciones de <span th:text="${estudiante.primerNombre} + ' ' + ${estudiante.primerApellido} + (${estudiante.segundoApellido != null} ? ' ' + ${estudiante.segundoApellido} : '')"></span></p>
+                </div>
+
+                <!-- Información del Estudiante -->
+                <div class="fancy-card card-hover-shadow mb-4">
+                    <div class="card-icon">
+                        <i class="fas fa-user-graduate"></i>
+                    </div>
+                    <h3 class="card-title">Información del Estudiante</h3>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="font-weight-bold"><i class="fas fa-user mr-2"></i>Nombre Completo:</label>
+                                <p th:text="${estudiante.primerNombre} + ' ' + ${estudiante.primerApellido} + (${estudiante.segundoApellido != null} ? ' ' + ${estudiante.segundoApellido} : '')"></p>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="font-weight-bold"><i class="fas fa-id-card mr-2"></i>Tipo de Documento:</label>
+                                <p th:text="${estudiante.tipoDocumento ?: '-'}"></p>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="font-weight-bold"><i class="fas fa-id-badge mr-2"></i>Número de Documento:</label>
+                                <p th:text="${estudiante.documento ?: '-'}"></p>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="font-weight-bold"><i class="fas fa-envelope mr-2"></i>Email:</label>
+                                <p th:text="${estudiante.email ?: '-'}"></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tabla de Calificaciones -->
+                <div class="fancy-card card-hover-shadow">
+                    <div class="card-icon">
+                        <i class="fas fa-table"></i>
+                    </div>
+                    <h3 class="card-title">Calificaciones</h3>
+                    <div class="card-body">
+                        <div th:if="${resultados.isEmpty()}" class="alert alert-info">
+                            <i class="fas fa-info-circle mr-2"></i>No hay calificaciones para este estudiante.
+                        </div>
+                        <div th:unless="${resultados.isEmpty()}" class="table-responsive">
+                            <table class="table table-bordered table-striped">
+                                <thead>
+                                    <tr>
+                                        <th>Puntaje Total</th>
+                                        <th>Nivel</th>
+                                        <th>Comunicación Escrita</th>
+                                        <th>Nivel</th>
+                                        <th>Razonamiento</th>
+                                        <th>Nivel</th>
+                                        <th>Lectura Crítica</th>
+                                        <th>Nivel</th>
+                                        <th>Competencias</th>
+                                        <th>Nivel</th>
+                                        <th>Inglés</th>
+                                        <th>Nivel</th>
+                                        <th>Proyectos Ingeniería</th>
+                                        <th>Nivel</th>
+                                        <th>Pensamiento Científico</th>
+                                        <th>Nivel</th>
+                                        <th>Diseño Software</th>
+                                        <th>Nivel</th>
+                                        <th>Inglés General</th>
+                                        <th>Nivel de Inglés</th>
+                                        <th>Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr th:each="resultado : ${resultados}">
+                                        <td th:text="${resultado.puntajeTotal ?: '-'}"></td>
+                                        <td th:text="${resultado.nivelPuntaje ?: '-'}"></td>
+                                        <td th:text="${resultado.comunicacionEscritaPuntaje ?: '-'}"></td>
+                                        <td th:text="${resultado.comunicacionEscritaLevel ?: '-'}"></td>
+                                        <td th:text="${resultado.razonamientoPuntaje ?: '-'}"></td>
+                                        <td th:text="${resultado.razonamientoLevel ?: '-'}"></td>
+                                        <td th:text="${resultado.lecturaCriticaPuntaje ?: '-'}"></td>
+                                        <td th:text="${resultado.lecturaCriticaLevel ?: '-'}"></td>
+                                        <td th:text="${resultado.competenciasPuntaje ?: '-'}"></td>
+                                        <td th:text="${resultado.competenciasLevel ?: '-'}"></td>
+                                        <td th:text="${resultado.inglesPuntaje ?: '-'}"></td>
+                                        <td th:text="${resultado.inglesLevel ?: '-'}"></td>
+                                        <td th:text="${resultado.formularioProyectosIngenieriaPuntaje ?: '-'}"></td>
+                                        <td th:text="${resultado.formularioProyectosIngenieriaLevel ?: '-'}"></td>
+                                        <td th:text="${resultado.pensamientoCientificoPuntaje ?: '-'}"></td>
+                                        <td th:text="${resultado.pensamientoCientificoLevel ?: '-'}"></td>
+                                        <td th:text="${resultado.diseñoSoftwarePuntaje ?: '-'}"></td>
+                                        <td th:text="${resultado.diseñoSoftwareLevel ?: '-'}"></td>
+                                        <td th:text="${resultado.inglesGeneralLevel ?: '-'}"></td>
+                                        <td th:text="${resultado.nivelingles ?: '-'}"></td>
+                                        <td>
+                                            <a th:href="@{/coordinador/editar_resultado/{id}(id=${resultado.id})}" class="btn-fancy btn-sm">
+                                                <i class="fas fa-edit mr-2"></i>Editar
+                                            </a>
+                                            <button type="button" class="btn-fancy btn-sm" data-toggle="modal" th:attr="data-target='#confirmDeleteModal' + ${resultado.id}">
+                                                <i class="fas fa-trash-alt mr-2"></i>Eliminar
+                                            </button>
+                                            <!-- Modal de confirmación -->
+                                            <div class="modal fade" th:id="'confirmDeleteModal' + ${resultado.id}" tabindex="-1" role="dialog">
+                                                <div class="modal-dialog" role="document">
+                                                    <div class="modal-content">
+                                                        <div class="modal-header">
+                                                            <h5 class="modal-title">Confirmar Eliminación</h5>
+                                                            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                                                <span aria-hidden="true">&times;</span>
+                                                            </button>
+                                                        </div>
+                                                        <div class="modal-body">
+                                                            <p>¿Estás seguro de que deseas eliminar esta calificación?</p>
+                                                        </div>
+                                                        <div class="modal-footer">
+                                                            <form th:action="@{/coordinador/eliminar/{id}(id=${resultado.id})}" method="post">
+                                                                <button type="submit" class="btn-fancy">
+                                                                    <i class="fas fa-trash-alt mr-2"></i>Eliminar
+                                                                </button>
+                                                                <button type="button" class="btn-secondari" data-dismiss="modal">
+                                                                    <i class="fas fa-times mr-2"></i>Cancelar
+                                                                </button>
+                                                            </form>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Info Box -->
+                <div class="info-box box-fade-in mt-4">
+                    <h4><i class="fas fa-info-circle mr-2"></i>Instrucciones</h4>
+                    <p>Revisa las calificaciones del estudiante. Usa los botones "Editar" para modificar una calificación o "Eliminar" para removerla tras confirmar en el modal.</p>
+                </div>
+
+                <div class="text-center mt-4">
+                    <a th:href="@{/coordinador/dashboard}" class="btn-secondari">
+                        <i class="fas fa-arrow-left mr-2"></i>Volver al Dashboard
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="site-footer mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 text-center">
+                    <p>© 2025 ICFES - Instituto Colombiano para la Evaluación de la Educación</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts de Bootstrap -->
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.4/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+</html>

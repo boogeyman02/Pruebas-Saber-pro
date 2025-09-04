@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Registro</title>
+    <meta charset="UTF-8">
+</head>
+<body>
+    <h2>Formulario de Registro</h2>
+    <form th:action="@{/registro}" method="post" th:object="${registro}">
+        <label>Usuario:</label>
+        <input type="text" th:field="*{usuario}" required><br>
+
+        <label>Contraseña:</label>
+        <input type="password" th:field="*{contraseña}" required><br>
+
+        <label>Tipo Documento:</label>
+        <input type="text" th:field="*{tipoDocumento}" required><br>
+
+        <label>Documento:</label>
+        <input type="text" th:field="*{documento}" required><br>
+
+        <label>Primer Nombre:</label>
+        <input type="text" th:field="*{primerNombre}" required><br>
+
+        <label>Segundo Nombre:</label>
+        <input type="text" th:field="*{segundoNombre}"><br>
+
+        <label>Primer Apellido:</label>
+        <input type="text" th:field="*{primerApellido}" required><br>
+
+        <label>Segundo Apellido:</label>
+        <input type="text" th:field="*{segundoApellido}"><br>
+
+        <label>Email:</label>
+        <input type="email" th:field="*{email}" required><br>
+
+        <label>Teléfono:</label>
+        <input type="text" th:field="*{telefono}" required><br>
+
+        <label>Rol:</label>
+        <select th:field="*{rol}" required>
+            <option value="">-- Seleccionar --</option>
+            <option value="Estudiante">Estudiante</option>
+            <option value="Coordinador">Coordinador</option>
+        </select><br>
+
+        <div th:if="*{rol} != 'Estudiante'">
+            <label>Título Profesional:</label>
+            <input type="text" th:field="*{tituloProfesional}"><br>
+
+            <label>Área de Especialización:</label>
+            <input type="text" th:field="*{areaEspecializacion}"><br>
+        </div>
+
+        <button type="submit">Registrarse</button>
+    </form>
+</body>
+</html>

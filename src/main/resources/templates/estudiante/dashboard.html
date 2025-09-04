@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Estudiante</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link href="/css/styles.css" rel="stylesheet" th:href="@{/css/styless.css}">
+    <link rel="stylesheet" th:href="@{/styles.css}">
+    <!-- Añade íconos de Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+</head>
+
+<body>
+    <!-- Header with government logo and language options -->
+    <header class="government-header">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-md-6">
+                    <a href="/" class="gov-logo">
+                        <img src="/logo-gov-co.png" alt="GOV.CO">
+                    </a>
+                </div>
+                <div class="col-md-6 text-right">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ICFES Logo and Search Bar -->
+    <div class="icfes-header">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <a href="/" class="icfes-logo">
+                        <img src="/logo-icfes.svg" alt="ICFES">
+                    </a>
+                </div>
+                <div class="col-md-6">
+                    <div class="search-container">
+                        <div class="input-group">
+                            <div class="input-group-append">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div> <style>
+        /* Global Styles */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Sidebar Styles */
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: 60px;
+            background-color: #1565c0;
+            padding-top: 20px;
+            box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+            z-index: 100;
+        }
+        .sidebar a {
+            display: block;
+            color: white;
+            padding: 15px;
+            text-align: center;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        .sidebar a:hover {
+            background-color: #42a5f5;
+            transform: translateX(3px);
+        }
+        .dot {
+            height: 10px;
+            width: 10px;
+            background-color: rgba(255, 255, 255, 0.5);
+            border-radius: 50%;
+            display: inline-block;
+            margin: 10px auto;
+            transition: all 0.3s ease;
+        }
+        .active-dot {
+            background-color: white;
+            box-shadow: 0 0 8px rgba(255, 255, 255, 0.7);
+        }
+        
+        /* Content Styles */
+        .content {
+            margin-left: 60px;
+            padding: 20px;
+        }
+        
+        /* Header Styles */
+        .icfes-header {
+            padding: 15px 0;
+            background-color: white;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        /* Main Content */
+        .content-wrapper {
+            background-color: #fff;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* Page Header */
+        .page-header {
+            margin-bottom: 40px;
+            position: relative;
+            padding-bottom: 20px;
+        }
+        
+        .page-header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, #1565c0, #e91e63);
+            border-radius: 2px;
+        }
+        
+        .page-title {
+            font-size: 32px;
+            color: #333;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+        
+        /* Button Styles */
+        .btn-fancy {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(90deg, #1565c0, #42a5f5);
+            color: white;
+            transition: all 0.4s ease;
+            z-index: 1;
+            box-shadow: 0 5px 15px rgba(21, 101, 192, 0.25);
+        }
+        
+        .btn-fancy:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(21, 101, 192, 0.4);
+        }
+        
+        .btn-secondari {
+            padding: 12px 24px;
+            border: 2px solid #1565c0;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            background: transparent;
+            color: #1565c0;
+            transition: all 0.4s ease;
+            z-index: 1;
+            box-shadow: 0 3px 10px rgba(21, 101, 192, 0.15);
+        }
+        
+        .btn-secondari:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(21, 101, 192, 0.25);
+            background: rgba(21, 101, 192, 0.08);
+        }
+        
+        /* Table Styles */
+        .fancy-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+        
+        .fancy-table thead th {
+            background-color: #1565c0;
+            color: white;
+            padding: 15px;
+            font-weight: 600;
+            border: none;
+        }
+        
+        .fancy-table tbody tr:nth-child(even) {
+            background-color: #f5f9ff;
+        }
+        
+        .fancy-table tbody tr:hover {
+            background-color: #e8f1ff;
+        }
+        
+        .fancy-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        /* Form Styles */
+        .fancy-form .form-control {
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            padding: 12px 15px;
+            transition: all 0.3s ease;
+        }
+        
+        .fancy-form .form-control:focus {
+            border-color: #1565c0;
+            box-shadow: 0 0 0 0.2rem rgba(21, 101, 192, 0.25);
+        }
+        
+        .fancy-form label {
+            font-weight: 600;
+            color: #555;
+            margin-bottom: 8px;
+        }
+        
+        /* Card Styles */
+        .info-box {
+            background-color: #fff;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            border-left: 4px solid #1565c0;
+            transition: all 0.3s ease;
+            margin-bottom: 20px;
+        }
+        
+        .info-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body>
+
+	    <nav class="main-nav">
+	        <div class="container">
+	            <ul class="nav-menu">
+	                <li>
+	                    <a th:href="@{/estudiante/dashboard/{id}(id=${estudiante.id})}" 
+	                       th:classappend="${menu == 'dashboard'} ? 'active' : ''">
+	                        <i class="fa fa-home"></i> Dashboard
+	                    </a>
+	                </li>
+	                <li>
+	                    <a th:href="@{/estudiante/resultados/{id}(id=${estudiante.id})}" 
+	                       th:classappend="${menu == 'resultados'} ? 'active' : ''">
+	                        <i class="fa fa-file"></i> Ver Resultados
+	                    </a>
+	                </li>
+	                <li>
+	                    <a th:href="@{/estudiante/editar_datos/{id}(id=${estudiante.id})}" 
+	                       th:classappend="${menu == 'editar_datos'} ? 'active' : ''">
+	                        <i class="fa fa-user-edit"></i> Editar Datos Personales
+	                    </a>
+
+	                </li>
+					<li>
+					<a th:href="@{/estudiante/calificaciones_generales}" ><i class="fa "></i> ver Calificaciones generales</a>
+					
+
+					
+					</li>
+	            </ul>
+	        </div>
+	    </nav>
+    <!-- Contenido Principal -->
+    <div class="content">
+        <div class="container">
+            <div class="page-header">
+                <h2 class="page-title">Bienvenido, <span th:text="${estudiante.primerNombre} + ' ' + ${estudiante.primerApellido}"></span></h2>
+            </div>
+            
+            <div class="content-wrapper">
+                <div class="mb-3">
+                </div>
+                
+                <!-- Sección Dashboard -->
+                <div th:if="${menu == 'dashboard'}" class="info-box">
+                    <h4>Panel de Control</h4>
+                    <p>Este es tu panel de control. Selecciona una opción del menú lateral para ver tus resultados, el ranking o editar tus datos personales.</p>
+                    <a th:href="@{/estudiante/logout}" class="btn-secondari">Cerrar Sesión</a>
+                </div>
+
+                <!-- Sección Ver Resultados -->
+                <div th:if="${menu == 'resultados'}">
+                    <h3 class="mb-4">Mis Resultados</h3>
+                    <div th:if="${resultados == null or resultados.isEmpty()}" class="alert alert-info">
+                        No tienes resultados registrados.
+                    </div>
+                    <div th:unless="${resultados == null or resultados.isEmpty()}" class="table-responsive">
+                        <table class="fancy-table">
+                            <thead>
+                                <tr>
+                                    <th>Puntaje Total</th>
+                                    <th>Nivel</th>
+                                    <th>Comunicación Escrita</th>
+                                    <th>Nivel</th>
+                                    <th>Razonamiento</th>
+                                    <th>Nivel</th>
+                                    <th>Lectura Crítica</th>
+                                    <th>Nivel</th>
+                                    <th>Competencias</th>
+                                    <th>Nivel</th>
+                                    <th>Inglés</th>
+                                    <th>Nivel</th>
+                                    <th>Proyectos Ingeniería</th>
+                                    <th>Nivel</th>
+                                    <th>Pensamiento Científico</th>
+                                    <th>Nivel</th>
+                                    <th>Diseño Software</th>
+                                    <th>Nivel</th>
+                                    <th>Nivel de Inglés</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr th:each="resultado : ${resultados}">
+                                    <td th:text="${resultado.puntajeTotal != null ? resultado.puntajeTotal : '-'}"></td>
+                                    <td th:text="${resultado.nivelPuntaje != null ? resultado.nivelPuntaje : '-'}"></td>
+                                    <td th:text="${resultado.comunicacionEscritaPuntaje != null ? resultado.comunicacionEscritaPuntaje : '-'}"></td>
+                                    <td th:text="${resultado.comunicacionEscritaLevel != null ? resultado.comunicacionEscritaLevel : '-'}"></td>
+                                    <td th:text="${resultado.razonamientoPuntaje != null ? resultado.razonamientoPuntaje : '-'}"></td>
+                                    <td th:text="${resultado.razonamientoLevel != null ? resultado.razonamientoLevel : '-'}"></td>
+                                    <td th:text="${resultado.lecturaCriticaPuntaje != null ? resultado.lecturaCriticaPuntaje : '-'}"></td>
+                                    <td th:text="${resultado.lecturaCriticaLevel != null ? resultado.lecturaCriticaLevel : '-'}"></td>
+                                    <td th:text="${resultado.competenciasPuntaje != null ? resultado.competenciasPuntaje : '-'}"></td>
+                                    <td th:text="${resultado.competenciasLevel != null ? resultado.competenciasLevel : '-'}"></td>
+                                    <td th:text="${resultado.inglesPuntaje != null ? resultado.inglesPuntaje : '-'}"></td>
+                                    <td th:text="${resultado.inglesLevel != null ? resultado.inglesLevel : '-'}"></td>
+                                    <td th:text="${resultado.formularioProyectosIngenieriaPuntaje != null ? resultado.formularioProyectosIngenieriaPuntaje : '-'}"></td>
+                                    <td th:text="${resultado.formularioProyectosIngenieriaLevel != null ? resultado.formularioProyectosIngenieriaLevel : '-'}"></td>
+                                    <td th:text="${resultado.pensamientoCientificoPuntaje != null ? resultado.pensamientoCientificoPuntaje : '-'}"></td>
+                                    <td th:text="${resultado.pensamientoCientificoLevel != null ? resultado.pensamientoCientificoLevel : '-'}"></td>
+                                    <td th:text="${resultado.diseñoSoftwarePuntaje != null ? resultado.diseñoSoftwarePuntaje : '-'}"></td>
+                                    <td th:text="${resultado.diseñoSoftwareLevel != null ? resultado.diseñoSoftwareLevel : '-'}"></td>
+                                    <td th:text="${resultado.nivelingles != null ? resultado.nivelingles : '-'}"></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Sección Ranking -->
+                <div th:if="${menu == 'ranking'}">
+                    <h3 class="mb-4">Ranking de Puntajes Generales</h3>
+                    <p>Resultados de todos los estudiantes, ordenados por puntaje total</p>
+                    <div th:if="${rankingData == null or rankingData.isEmpty()}" class="alert alert-info">
+                        No hay datos de ranking disponibles.
+                    </div>
+                    <div th:unless="${rankingData == null or rankingData.isEmpty()}" class="table-responsive">
+                        <table class="fancy-table">
+                            <thead>
+                                <tr>
+                                    <th>Posición</th>
+                                    <th>Nombre</th>
+                                    <th>Puntaje Total</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr th:each="item, iterStat : ${rankingData}">
+                                    <td th:text="${iterStat.count}"></td>
+                                    <td th:text="${item[0] != null ? item[0] : '-'}"></td>
+                                    <td th:text="${item[1] != null ? item[1] : '-'}"></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <!-- Sección Editar Datos Personales -->
+                <div th:if="${menu == 'editar_datos'}">
+                    <h3 class="mb-4">Editar Datos Personales</h3>
+                    <form th:action="@{/estudiante/editar_datos/{id}(id=${estudiante.id})}" th:object="${estudiante}" method="post" class="fancy-form">
+                        <div class="form-group">
+                            <label for="primerNombre">Primer Nombre:</label>
+                            <input type="text" class="form-control" id="primerNombre" th:field="*{primerNombre}" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="primerApellido">Primer Apellido:</label>
+                            <input type="text" class="form-control" id="primerApellido" th:field="*{primerApellido}" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="segundoApellido">Segundo Apellido:</label>
+                            <input type="text" class="form-control" id="segundoApellido" th:field="*{segundoApellido}">
+                        </div>
+                        <div class="form-group">
+                            <label for="tipoDocumento">Tipo de Documento:</label>
+                            <select class="form-control" id="tipoDocumento" th:field="*{tipoDocumento}" required>
+                                <option value="CC">Cédula de Ciudadanía</option>
+                                <option value="TI">Tarjeta de Identidad</option>
+                                <option value="CE">Cédula de Extranjería</option>
+                                <option value="PAS">Pasaporte</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="documento">Número de Documento:</label>
+                            <input type="text" class="form-control" id="documento" th:field="*{documento}" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email:</label>
+                            <input type="email" class="form-control" id="email" th:field="*{email}" required>
+                        </div>
+                        <button type="submit" class="btn-fancy">Guardar Cambios</button>
+                        <a th:href="@{/estudiante/dashboard/{id}(id=${estudiante.id})}" class="btn-secondari">Cancelar</a>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Script para ordenar la tabla -->
+    <script>
+        function sortTable() {
+            const sortField = document.getElementById("sortField").value;
+            const sortOrder = document.getElementById("sortOrder").value;
+            const tbody = document.getElementById("tableBody");
+            const rows = Array.from(tbody.getElementsByTagName("tr"));
+
+            rows.sort((a, b) => {
+                let aValue, bValue;
+                if (sortField === "nombre") {
+                    aValue = a.querySelector(`.${sortField}`).textContent.toLowerCase();
+                    bValue = b.querySelector(`.${sortField}`).textContent.toLowerCase();
+                    return sortOrder === "asc" ? aValue.localeCompare(bValue) : bValue.localeCompare(aValue);
+                } else {
+                    aValue = parseFloat(a.querySelector(`.${sortField}`).textContent) || -1;
+                    bValue = parseFloat(b.querySelector(`.${sortField}`).textContent) || -1;
+                    return sortOrder === "asc" ? aValue - bValue : bValue - aValue;
+                }
+            });
+
+            tbody.innerHTML = "";
+            rows.forEach(row => tbody.appendChild(row));
+        }
+
+        // Ordenar por puntajeTotal descendente por defecto al cargar
+        document.addEventListener("DOMContentLoaded", function() {
+            if (document.getElementById("sortField")) {
+                document.getElementById("sortField").value = "puntajeTotal";
+                document.getElementById("sortOrder").value = "desc";
+                sortTable();
+            }
+        });
+    </script>
+	<footer class="site-footer mt-5">
+	        <div class="container">
+	            <div class="row">
+	                <div class="col-12 text-center">
+	                    <p>© 2025 ICFES - Instituto Colombiano para la Evaluación de la Educación</p>
+	                </div>
+	            </div>
+	        </div>
+	    </footer>
+
+	    <!-- Scripts de Bootstrap -->
+	    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+	    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.4/dist/umd/popper.min.js"></script>
+	    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+	</body>
+	</html>

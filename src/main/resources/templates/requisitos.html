@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Requisitos - Pruebas TYT</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <link href="/css/styles.css" rel="stylesheet" th:href="@{/styles.css}">
+    <link href="/css/animations.css" rel="stylesheet" th:href="@{/animations.css}">
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</head>
+<body>
+    <!-- Subtle background particle effect canvas -->
+    <canvas id="particleCanvas" class="particle-bg"></canvas>
+
+    <!-- Header with government logo and language options -->
+    <header class="government-header animate-fade-in">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-md-6">
+                    <a href="/" class="gov-logo animate-hover-scale">
+                        <img src="/logo-gov-co.png" alt="GOV.CO">
+                    </a>
+                </div>
+                <div class="col-md-6 text-right"></div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ICFES Logo and Search Bar -->
+    <div class="icfes-header animate-slide-in">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <a href="/" class="icfes-logo animate-hover-scale">
+                        <img src="/logo-icfes.svg" alt="ICFES">
+                    </a>
+                </div>
+                <div class="col-md-6">
+                    <div class="search-container animate-slide-right">
+                        <div class="input-group">
+                            <div class="input-group-append"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation Menu -->
+    <nav class="main-nav animate-fade-in">
+        <div class="container">
+            <ul class="nav-menu">
+                <li><a href="/" class="nav-link animate-underline"><i class="fas fa-home"></i> Inicio</a></li>
+                <li><a href="/coordinador/login" class="nav-link animate-underline"><i class="fas fa-file"></i> Iniciar sesión como Coordinador</a></li>
+                <li><a href="/estudiante/login" class="nav-link animate-underline"><i class="fas fa-users"></i> Iniciar sesión como Estudiante</a></li>
+                <li><a href="/Requisitos" class="nav-link animate-underline"><i class="fas fa-file"></i> Requisitos</a></li>
+                <li><a href="/Historias" class="nav-link animate-underline"><i class="fas fa-file"></i> Historias</a></li>
+                <li><a href="https://www.icfes.gov.co/participacion-ciudadana/participacion-para-la-identificacion-de-problemas-y-diagnostico-de-necesidades/" class="nav-link animate-underline"><i class="fas fa-hands-helping"></i> Participa</a></li>
+                <li><a href="/barney" class="nav-link animate-underline"><i class="fas fa-building"></i> Para JBarney</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content Section -->
+    <div class="role-selection animate-section">
+        <div class="container text-left mt-5">
+            <h1 class="animate-title">Requisitos del Proyecto Pruebas TYT</h1>
+            <p class="animate-subtitle">A continuación, se presentan los requisitos funcionales y no funcionales del sistema.</p>
+
+            <div class="mt-4">
+                <h2>Requisitos Funcionales</h2>
+                <ul class="list-group">
+                    <li class="list-group-item">
+                        <strong>RF1: Acceso al Sistema por Roles</strong>
+                        <p><strong>Descripción:</strong> El sistema debe permitir el acceso de usuarios según su rol (Estudiante o Coordinador) a través de una página de inicio con opciones de selección de rol.</p>
+                        <p><strong>Criterios de Aceptación:</strong></p>
+                        <ul>
+                            <li>La página principal muestra botones para "Estudiante" y "Coordinador" que redirigen a las respectivas páginas de inicio de sesión.</li>
+                            <li>Cada rol accede a un área específica con funcionalidades restringidas según su perfil.</li>
+                        </ul>
+                    </li>
+                    <li class="list-group-item">
+                        <strong>RF2: Inicio de Sesión</strong>
+                        <p><strong>Descripción:</strong> El sistema debe permitir a los usuarios (Estudiantes y Coordinadores) iniciar sesión utilizando credenciales válidas.</p>
+                        <p><strong>Criterios de Aceptación:</strong></p>
+                        <ul>
+                            <li>Los usuarios ingresan su usuario y contraseña.</li>
+                            <li>El sistema valida las credenciales y redirige al dashboard correspondiente.</li>
+                            <li>Si las credenciales son incorrectas, se muestra un mensaje de error.</li>
+                        </ul>
+                    </li>
+                    <li class="list-group-item">
+                        <strong>RF3: Gestión de Estudiantes por Coordinadores</strong>
+                        <p><strong>Descripción:</strong> Los coordinadores deben poder visualizar una lista de estudiantes registrados, incluyendo información básica como tipo de documento, número de documento, nombre y correo electrónico.</p>
+                        <p><strong>Criterios de Aceptación:</strong></p>
+                        <ul>
+                            <li>El dashboard del coordinador muestra una tabla con la lista de estudiantes.</li>
+                            <li>La tabla incluye columnas para tipo de documento, documento, nombre completo y correo electrónico.</li>
+                            <li>Si no hay estudiantes registrados, se muestra un mensaje informativo.</li>
+                        </ul>
+                    </li>
+                    <li class="list-group-item">
+                        <strong>RF4: Calificación de Estudiantes</strong>
+                        <p><strong>Descripción:</strong> Los coordinadores deben poder calificar a los estudiantes y consultar las calificaciones existentes.</p>
+                        <p><strong>Criterios de Aceptación:</strong></p>
+                        <ul>
+                            <li>Cada estudiante en la lista tiene un botón "Calificar" que lleva a una página para ingresar calificaciones.</li>
+                            <li>Si un estudiante ya tiene calificaciones, se muestra un botón "Ver Calificaciones" que permite consultarlas.</li>
+                            <li>Las calificaciones se guardan en el sistema y están asociadas al estudiante correspondiente.</li>
+                        </ul>
+                    </li>
+                    <li class="list-group-item">
+                        <strong>RF5: Visualización de Calificaciones Generales</strong>
+                        <p><strong>Descripción:</strong> Los coordinadores y estudiantes deben poder acceder a un resumen de las calificaciones generales de todos los estudiantes.</p>
+                        <p><strong>Criterios de Aceptación:</strong></p>
+                        <ul>
+                            <li>El dashboard del coordinador incluye un enlace a "Calificaciones Generales".</li>
+                            <li>El dashboard del estudiante incluye un enlace a "Ver Calificaciones Generales".</li>
+                            <li>La página de calificaciones generales muestra un resumen (por ejemplo, promedio, número de estudiantes evaluados) en un formato claro, como tablas o gráficos.</li>
+                        </ul>
+                    </li>
+                    <li class="list-group-item">
+                        <strong>RF6: Consulta de Resultados por Estudiantes</strong>
+                        <p><strong>Descripción:</strong> Los estudiantes deben poder consultar sus resultados de las pruebas TYT de forma segura.</p>
+                        <p><strong>Criterios de Aceptación:</strong></p>
+                        <ul>
+                            <li>Tras iniciar sesión, los estudiantes acceden a una sección donde pueden ver sus resultados.</li>
+                            <li>Los resultados incluyen detalles como puntaje total, nivel, y puntajes específicos por áreas (Comunicación Escrita, Razonamiento, Lectura Crítica, Competencias, Inglés, Proyectos de Ingeniería, Pensamiento Científico, Diseño de Software, Nivel de Inglés).</li>
+                            <li>Solo el estudiante correspondiente puede ver sus propios resultados.</li>
+                        </ul>
+                    </li>
+                    <li class="list-group-item">
+                        <strong>RF7: Navegación y Acceso a Recursos</strong>
+                        <p><strong>Descripción:</strong> El sistema debe proporcionar un menú de navegación claro para acceder a las diferentes secciones según el rol del usuario.</p>
+                        <p><strong>Criterios de Aceptación:</strong></p>
+                        <ul>
+                            <li>La página principal incluye un menú con enlaces a "Inicio", "Iniciar sesión como Coordinador", "Iniciar sesión como Estudiante", "Participa" y otros enlaces relevantes.</li>
+                            <li>El dashboard del coordinador incluye enlaces a "Dashboard" y "Calificaciones Generales".</li>
+                            <li>El dashboard del estudiante incluye enlaces a "Dashboard", "Ver Resultados", "Editar Datos Personales" y "Ver Calificaciones Generales".</li>
+                            <li>Todos los enlaces son funcionales y redirigen a las páginas correctas.</li>
+                        </ul>
+                    </li>
+                    <li class="list-group-item">
+                        <strong>RF8: Cierre de Sesión</strong>
+                        <p><strong>Descripción:</strong> Los usuarios deben poder cerrar sesión de manera segura.</p>
+                        <p><strong>Criterios de Aceptación:</strong></p>
+                        <ul>
+                            <li>Cada dashboard incluye un botón o enlace para "Cerrar Sesión".</li>
+                            <li>Al cerrar sesión, el usuario es redirigido a la página principal y no puede acceder a áreas restringidas sin volver a iniciar sesión.</li>
+                        </ul>
+                    </li>
+                    <li class="list-group-item">
+                        <strong>RF9: Edición de Datos Personales</strong>
+                        <p><strong>Descripción:</strong> Los estudiantes deben poder editar sus datos personales, como nombre, apellido, tipo de documento, número de documento y correo electrónico.</p>
+                        <p><strong>Criterios de Aceptación:</strong></p>
+                        <ul>
+                            <li>El dashboard del estudiante incluye una sección "Editar Datos Personales" con un formulario.</li>
+                            <li>El formulario permite modificar primer nombre, primer apellido, segundo apellido (opcional), tipo de documento, número de documento y correo electrónico.</li>
+                            <li>Los campos obligatorios están validados (por ejemplo, el correo debe tener un formato válido).</li>
+                            <li>Los cambios se guardan en el sistema y se reflejan en el perfil del estudiante.</li>
+                            <li>El formulario incluye opciones para "Guardar Cambios" o "Cancelar".</li>
+                        </ul>
+                    </li>
+                    <li class="list-group-item">
+                        <strong>RF10: Visualización de Ranking</strong>
+                        <p><strong>Descripción:</strong> Los estudiantes deben poder consultar un ranking de puntajes generales que muestre la posición, nombre y puntaje total de todos los estudiantes.</p>
+                        <p><strong>Criterios de Aceptación:</strong></p>
+                        <ul>
+                            <li>El dashboard del estudiante incluye una sección de "Calificaciones Generales" accesible desde el menú.</li>
+                            <li>El ranking se muestra en una tabla con columnas para posición, nombre y puntaje total.</li>
+                            <li>La tabla es ordenable por puntaje total en orden descendente por defecto.</li>
+                        </ul>
+                    </li>
+                </ul>
+
+                <h2 class="mt-5">Requisitos No Funcionales</h2>
+                <ul class="list-group">
+                    <li class="list-group-item">
+                        <strong>RNF1: Usabilidad</strong>
+                        <p><strong>Descripción:</strong> La interfaz del sistema debe ser intuitiva y fácil de usar para usuarios con conocimientos técnicos mínimos.</p>
+                        <p><strong>Criterios de Aceptación:</strong></p>
+                        <ul>
+                            <li>Los elementos de navegación son claros y consistentes en todas las páginas.</li>
+                            <li>Los botones y enlaces tienen etiquetas descriptivas.</li>
+                            <li>Los formularios incluyen validaciones claras y mensajes de error comprensibles.</li>
+                            <li>El diseño es responsivo y se adapta a dispositivos móviles y de escritorio.</li>
+                        </ul>
+                    </li>
+                    <li class="list-group-item">
+                        <strong>RNF2: Rendimiento</strong>
+                        <p><strong>Descripción:</strong> El sistema debe responder rápidamente a las acciones del usuario.</p>
+                        <p><strong>Criterios de Aceptación:</strong></p>
+                        <ul>
+                            <li>Las páginas cargan en menos de 3 segundos bajo condiciones normales de red.</li>
+                            <li>Las consultas a la base de datos (como la lista de estudiantes o resultados) se ejecutan en menos de 2 segundos.</li>
+                            <li>La ordenación de tablas en el cliente se realiza en menos de 1 segundo.</li>
+                        </ul>
+                    </li>
+                    <li class="list-group-item">
+                        <strong>RNF3: Compatibilidad</strong>
+                        <p><strong>Descripción:</strong> El sistema debe ser compatible con los navegadores web más utilizados.</p>
+                        <p><strong>Criterios de Aceptación:</strong></p>
+                        <ul>
+                            <li>El sistema funciona correctamente en las versiones recientes de Chrome, Firefox, Edge y Safari.</li>
+                            <li>Las animaciones y efectos visuales no afectan la funcionalidad en navegadores menos potentes.</li>
+                            <li>Los scripts de ordenación y animaciones son compatibles con navegadores modernos.</li>
+                        </ul>
+                    </li>
+                    <li class="list-group-item">
+                        <strong>RNF4: Escalabilidad</strong>
+                        <p><strong>Descripción:</strong> El sistema debe ser capaz de manejar un número moderado de usuarios simultáneos.</p>
+                        <p><strong>Criterios de Aceptación:</strong></p>
+                        <ul>
+                            <li>El sistema soporta al menos 5 usuarios concurrentes sin degradación significativa del rendimiento.</li>
+                            <li>La base de datos puede almacenar registros de hasta 100 estudiantes, con posibilidad de manejar más.</li>
+                        </ul>
+                    </li>
+                    <li class="list-group-item">
+                        <strong>RNF5: Mantenibilidad</strong>
+                        <p><strong>Descripción:</strong> El código del sistema debe ser claro y bien documentado para facilitar futuras actualizaciones.</p>
+                        <p><strong>Criterios de Aceptación:</strong></p>
+                        <ul>
+                            <li>El código HTML, CSS y JavaScript sigue estándares de codificación.</li>
+                            <li>Los archivos están organizados en carpetas lógicas (por ejemplo, /css, /js).</li>
+                            <li>Los comentarios en el código explican la funcionalidad de secciones clave, como la ordenación de tablas.</li>
+                            <li>Las plantillas Thymeleaf están estructuradas de manera clara y reutilizable.</li>
+                        </ul>
+                    </li>
+                    <li class="list-group-item">
+                        <strong>RNF6: Estética Visual</strong>
+                        <p><strong>Descripción:</strong> El sistema debe tener un diseño visual atractivo y coherente que refleje la identidad del ICFES.</p>
+                        <p><strong>Criterios de Aceptación:</strong></p>
+                        <ul>
+                            <li>El diseño utiliza una paleta de colores consistente (por ejemplo, tonos de azul y blanco).</li>
+                            <li>Los elementos visuales como botones, tablas y formularios tienen efectos de transición suaves (por ejemplo, hover, sombras).</li>
+                            <li>Los logotipos de GOV.CO e ICFES se muestran prominentemente en todas las páginas.</li>
+                            <li>Las animaciones (como el fondo de partículas) no afectan el rendimiento.</li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="site-footer mt-5 animate-footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 text-center">
+                    <p>© 2025 ICFES - Instituto Colombiano para la Evaluación de la Educación</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Particle background effect
+        const canvas = document.getElementById('particleCanvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        const particles = [];
+        const particleCount = 100;
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2 + 1;
+                this.speedX = Math.random() * 0.5 - 0.25;
+                this.speedY = Math.random() * 0.5 - 0.25;
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                if (this.size > 0.2) this.size -= 0.01;
+                if (this.x < 0 || this.x > canvas.width) this.speedX *= -1;
+                if (this.y < 0 || this.y > canvas.height) this.speedY *= -1;
+            }
+            draw() {
+                ctx.fillStyle = 'rgba(21, 101, 192, 0.3)';
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        function initParticles() {
+            for (let i = 0; i < particleCount; i++) {
+                particles.push(new Particle());
+            }
+        }
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(particle => {
+                particle.update();
+                particle.draw();
+            });
+            requestAnimationFrame(animateParticles);
+        }
+
+        initParticles();
+        animateParticles();
+
+        // Resize canvas on window resize
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+
+        // Scroll-based animations
+        window.addEventListener('scroll', () => {
+            document.querySelectorAll('.animate-section, .animate-footer').forEach(el => {
+                const rect = el.getBoundingClientRect();
+                if (rect.top < window.innerHeight * 0.8) {
+                    el.classList.add('visible');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

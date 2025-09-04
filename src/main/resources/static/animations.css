@@ -1,0 +1,243 @@
+/* Particle Background */
+.particle-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* Fade-In Animation */
+.animate-fade-in {
+    opacity: 0;
+    animation: fadeIn 1s ease-in forwards;
+}
+
+@keyframes fadeIn {
+    to {
+        opacity: 1;
+    }
+}
+
+/* Slide-In Animation */
+.animate-slide-in {
+    transform: translateY(-50px);
+    opacity: 0;
+    animation: slideIn 0.8s ease-out 0.2s forwards;
+}
+
+@keyframes slideIn {
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* Slide-Right Animation for Search Bar */
+.animate-slide-right {
+    transform: translateX(50px);
+    opacity: 0;
+    animation: slideRight 0.8s ease-out 0.4s forwards;
+}
+
+@keyframes slideRight {
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+/* Hover Scale for Logos */
+.animate-hover-scale:hover {
+    transform: scale(1.1);
+    transition: transform 0.3s ease;
+}
+
+/* Navigation Link Underline Animation */
+.nav-link.animate-underline {
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+.nav-link.animate-underline::after {
+    content: '';
+    position: absolute;
+    bottom: 8px;
+    left: 15px;
+    width: 0;
+    height: 2px;
+    background: #e91e63;
+    transition: width 0.3s ease;
+}
+
+.nav-link.animate-underline:hover::after {
+    width: calc(100% - 30px);
+}
+
+.nav-link.animate-underline:hover i {
+    transform: translateY(-2px);
+    transition: transform 0.2s ease;
+}
+
+/* Carousel Animations */
+.animate-carousel .carousel-item.active .carousel-text {
+    animation: textSlide 0.8s ease-out;
+}
+
+.animate-carousel .carousel-item.active .carousel-image img {
+    animation: imageZoom 1s ease-out;
+}
+
+@keyframes textSlide {
+    from {
+        transform: translateX(-20px);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes imageZoom {
+    from {
+        transform: scale(0.8);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* Carousel Control Hover Effect */
+.animate-control:hover {
+    transform: scale(1.2);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Button Animations */
+.animate-button {
+    position: relative;
+    overflow: hidden;
+}
+
+.animate-button::before {
+    content: '';
+    position: absolute;
+    top: -100%;
+    left: -100%;
+    width: 60px;
+    height: 100px;
+    background: rgba(255, 255, 255, 0.4);
+    transform: rotate(30deg);
+    transition: left 0.5s ease;
+}
+
+.animate-button:hover::before {
+    left: 150%;
+}
+
+.animate-button:hover {
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 8px 20px rgba(21, 101, 192, 0.4);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Role Selection Section Animation */
+.animate-section {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.animate-section.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Card Animations */
+.animate-card {
+    opacity: 0;
+    transform: translateY(30px);
+    animation: cardFadeIn 0.8s ease-out forwards;
+    animation-delay: var(--delay, 0s);
+}
+
+@keyframes cardFadeIn {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 15px 30px rgba(21, 101, 192, 0.3);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.animate-card:hover .btn-fancy {
+    background: linear-gradient(90deg, #e91e63, #f48fb1);
+}
+
+/* Title and Subtitle Animations */
+.animate-title {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: titleFade 1s ease-out 0.6s forwards;
+}
+
+.animate-subtitle {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: titleFade 1s ease-out 0.8s forwards;
+}
+
+@keyframes titleFade {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Footer Animation */
+.animate-footer {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.animate-footer.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Background Gradient Pulse for Carousel */
+.animate-carousel {
+    position: relative;
+}
+
+.animate-carousel::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(45deg, rgba(21, 101, 192, 0.1), rgba(233, 30, 99, 0.1));
+    animation: gradientPulse 8s ease-in-out infinite;
+    z-index: -1;
+}
+
+@keyframes gradientPulse {
+    0%, 100% {
+        opacity: 0.5;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 0.8;
+        transform: scale(1.05);
+    }
+}

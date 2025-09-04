@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Bienvenido a Pruebas TYT</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+	<link href="/css/styles.css" rel="stylesheet" th:href="@{/css/styless.css}">
+
+
+    <link rel="stylesheet" href="styless.css">
+	<link rel="stylesheet" href="styles.css">
+
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</head>
+<body>
+    <!-- Header with government logo and language options -->
+    <header class="government-header">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-md-6">
+                    <a href="/" class="gov-logo">
+                        <img src="logo-gov-co.png" alt="GOV.CO">
+                    </a>
+                </div>
+                <div class="col-md-6 text-right">
+                  
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ICFES Logo and Search Bar -->
+    <div class="icfes-header">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <a href="/" class="icfes-logo">
+                        <img src="logo-icfes.svg" alt="ICFES">
+                    </a>
+                </div>
+                <div class="col-md-6">
+                    <div class="search-container">
+                        <div class="input-group">
+                            <div class="input-group-append">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation Menu -->
+    <nav class="main-nav">
+        <div class="container">
+            <ul class="nav-menu">
+                <li><a href="/"><i class="fa fa-home"></i> Inicio</a></li>
+                <li><a href="/coordinador/login"><i class="fa fa-file"></i> iniciar sesion como Coordinador</a></li>
+                <li><a href="/estudiante/login"><i class="fa fa-users"></i> iniciar sesion como estudiante</a></li>
+                <li><a href="https://www.icfes.gov.co/participacion-ciudadana/participacion-para-la-identificacion-de-problemas-y-diagnostico-de-necesidades/"><i class="fa fa-hands-helping"></i> Participa</a></li>
+                <li><a href="/barney"><i class="fa fa-building"></i> Para JBarney</a></li>
+        
+            </ul>
+        </div>
+    </nav>
+
+	
+	  <!-- Main Content Area -->
+	                <div class="content-area">
+	                    <!-- Card Grid - Multiple Cards Layout -->
+	                    <div class="card-grid">
+	                        <!-- Card 1 -->
+	                        <div class="fancy-card card-hover-effect">
+	                            <div class="card-icon">
+	                                <i class="fa fa-graduation-cap"></i>
+	                            </div>
+	                            <h3 class="card-title">Estudiantes</h3>
+	                            <p class="card-text">Usuario: joan<br>Contraseña: 123</p>
+								<a href="#" class="btn-fancy btn-shine" onclick="fillCredentials(event, 'joan', '123', '/estudiante/login')">Estudiante</a>
+	                        </div>
+	                        <!-- Card 2 -->
+	                        <div class="fancy-card card-hover-rotate">
+	                            <div class="card-icon">
+	                                <i class="fa fa-users"></i>
+	                            </div>
+	                            <h3 class="card-title">Coordinadores</h3>
+	                            <p class="card-text">Usuario: jbarney<br>Contraseña: 123</p>
+	                            <a href="#" class="btn-fancy btn-shine" onclick="fillCredentials(event, 'jbarney', '123', '/coordinador/login')">Coordinador</a>
+	                        </div>
+	                    </div>
+	                </div>
+	            </div>
+	        </div>
+	    </main>
+
+	    <!-- Footer -->
+	    <footer class="site-footer mt-5">
+	        <div class="container">
+	            <div class="row">
+	                <div class="col-12 text-center">
+	                    <p>© 2025 ICFES - Instituto Colombiano para la Evaluación de la Educación</p>
+	                </div>
+	            </div>
+	        </div>
+	    </footer>
+
+	    <script>
+	        function fillCredentials(event, username, password, url) {
+	            event.preventDefault(); // Prevent default link navigation
+	            console.log('fillCredentials called with:', username, password, url); // Debug log
+	            // Encode credentials to safely pass in URL
+	            const params = new URLSearchParams({
+	                username: username,
+	                password: password
+	            });
+	            // Redirect to the login page with credentials in query string
+	            window.location.href = `${url}?${params.toString()}`;
+	        }
+	    </script>
+	</body>
+	</html>

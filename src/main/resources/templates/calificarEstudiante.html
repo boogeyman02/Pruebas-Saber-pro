@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Calificar Estudiante</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+
+    <script>
+        function calcularNivel(puntaje) {
+            if (puntaje >= 80) return "Alto";
+            if (puntaje >= 50) return "Medio";
+            return "Bajo";
+        }
+
+        function actualizarNivel(inputId, levelId) {
+            const valor = parseInt(document.getElementById(inputId).value) || 0;
+            document.getElementById(levelId).value = calcularNivel(valor);
+        }
+    </script>
+</head>
+<body>
+<div class="container mt-4">
+    <h2>Calificar Estudiante con Documento: <span th:text="${estudiante.documento}">Documento</span></h2>
+
+    <form th:action="@{/guardarCalificacion}" method="post">
+        <input type="hidden" name="documento" th:value="${estudiante.documento}" />
+
+        <!-- Puntaje Total -->
+        <div class="mb-3">
+            <label class="form-label">Puntaje Total</label>
+            <input type="number" name="puntajeTotal" class="form-control" required />
+        </div>
+
+        <!-- === COMPETENCIAS GENÉRICAS === -->
+
+        <!-- Comunicación Escrita -->
+        <div class="mb-3">
+            <label>Comunicación Escrita</label>
+            <input type="number" id="comunicacionEscrita" name="comunicacionEscritaPuntaje" class="form-control"
+                   oninput="actualizarNivel('comunicacionEscrita','nivelComunicacionEscrita')" required />
+            <input type="text" readonly name="comunicacionEscritaLevel" id="nivelComunicacionEscrita" class="form-control mt-1" placeholder="Nivel" />
+        </div>
+
+        <!-- Razonamiento -->
+        <div class="mb-3">
+            <label>Razonamiento</label>
+            <input type="number" id="razonamiento" name="razonamientoPuntaje" class="form-control"
+                   oninput="actualizarNivel('razonamiento','nivelRazonamiento')" required />
+            <input type="text" readonly name="razonamientoLevel" id="nivelRazonamiento" class="form-control mt-1" placeholder="Nivel" />
+        </div>
+
+        <!-- Lectura Crítica -->
+        <div class="mb-3">
+            <label>Lectura Crítica</label>
+            <input type="number" id="lecturaCritica" name="lecturaCriticaPuntaje" class="form-control"
+                   oninput="actualizarNivel('lecturaCritica','nivelLecturaCritica')" required />
+            <input type="text" readonly name="lecturaCriticaLevel" id="nivelLecturaCritica" class="form-control mt-1" placeholder="Nivel" />
+        </div>
+
+        <!-- Competencias Ciudadanas -->
+        <div class="mb-3">
+            <label>Competencias Ciudadanas</label>
+            <input type="number" id="competencias" name="competenciasPuntaje" class="form-control"
+                   oninput="actualizarNivel('competencias','nivelCompetencias')" required />
+            <input type="text" readonly name="competenciasLevel" id="nivelCompetencias" class="form-control mt-1" placeholder="Nivel" />
+        </div>
+
+        <!-- Inglés -->
+        <div class="mb-3">
+            <label>Inglés</label>
+            <input type="number" id="ingles" name="inglesPuntaje" class="form-control"
+                   oninput="actualizarNivel('ingles','nivelIngles')" required />
+            <input type="text" readonly name="inglesLevel" id="nivelIngles" class="form-control mt-1" placeholder="Nivel" />
+        </div>
+
+        <!-- === COMPETENCIAS ESPECÍFICAS === -->
+
+        <!-- Formulario de Proyectos -->
+        <div class="mb-3">
+            <label>Formulario Proyectos Ingeniería</label>
+            <input type="number" id="proyectos" name="formularioProyectosIngenieriaPuntaje" class="form-control"
+                   oninput="actualizarNivel('proyectos','nivelProyectos')" required />
+            <input type="text" readonly name="formularioProyectosIngenieriaLevel" id="nivelProyectos" class="form-control mt-1" placeholder="Nivel" />
+        </div>
+
+        <!-- Pensamiento Científico -->
+        <div class="mb-3">
+            <label>Pensamiento Científico</label>
+            <input type="number" id="pensamiento" name="pensamientoCientificoPuntaje" class="form-control"
+                   oninput="actualizarNivel('pensamiento','nivelPensamiento')" required />
+            <input type="text" readonly name="pensamientoCientificoLevel" id="nivelPensamiento" class="form-control mt-1" placeholder="Nivel" />
+        </div>
+
+        <!-- Diseño de Software -->
+        <div class="mb-3">
+            <label>Diseño de Software</label>
+            <input type="number" id="diseno" name="diseñoSoftwarePuntaje" class="form-control"
+                   oninput="actualizarNivel('diseno','nivelDiseno')" required />
+            <input type="text" readonly name="diseñoSoftwareLevel" id="nivelDiseno" class="form-control mt-1" placeholder="Nivel" />
+        </div>
+
+        <!-- Nivel General de Inglés -->
+        <div class="mb-3">
+            <label>Nivel General de Inglés</label>
+            <input type="text" name="inglesGeneralLevel" class="form-control" />
+        </div>
+
+        <!-- Estado del Resultado -->
+        <div class="mb-3">
+            <label>Estado</label>
+            <select name="estado" class="form-select" required>
+                <option value="Activo">Activo</option>
+                <option value="Inactivo">Inactivo</option>
+                <option value="Pendiente">Pendiente</option>
+            </select>
+        </div>
+
+        <button type="submit" class="btn btn-success">Guardar Calificación</button>
+    </form>
+</div>
+</body>
+</html>

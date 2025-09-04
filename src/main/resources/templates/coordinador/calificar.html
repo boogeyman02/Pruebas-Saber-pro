@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calificar Estudiante</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link href="/css/styles.css" rel="stylesheet" th:href="@{/css/styless.css}">
+    <link rel="stylesheet" th:href="@{/styles.css}">
+    <!-- Añade íconos de Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+</head>
+<body>
+    <!-- Header with government logo and language options -->
+    <header class="government-header">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-md-6">
+                    <a href="/" class="gov-logo">
+                        <img src="/logo-gov-co.png" alt="GOV.CO">
+                    </a>
+                </div>
+                <div class="col-md-6 text-right">
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ICFES Logo and Search Bar -->
+    <div class="icfes-header">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <a href="/" class="icfes-logo">
+                        <img src="/logo-icfes.svg" alt="ICFES">
+                    </a>
+                </div>
+                <div class="col-md-6">
+                    <div class="search-container">
+                        <div class="input-group">
+                            <div class="input-group-append">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation Menu -->
+    <nav class="main-nav">
+        <div class="container">
+            <ul class="nav-menu">
+                <li>
+                    <a th:href="@{/coordinador/dashboard}">
+                        <i class="fa fa-home"></i> Dashboard
+                    </a>
+                </li>
+                <li>
+                    <a th:href="@{/coordinador/calificaciones_generales}">
+                        <i class="fa fa-file"></i> Calificaciones Generales
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content Section -->
+    <div class="main-content">
+        <div class="container">
+            <div class="content-wrapper">
+                <div class="page-header">
+                    <h1 class="page-title">Calificar Estudiante: <span th:text="${estudiante.primerNombre} + ' ' + ${estudiante.primerApellido}"></span></h1>
+                    <p class="page-subtitle">Ingresa los puntajes para evaluar al estudiante</p>
+                </div>
+                
+                <div th:if="${error}" class="alert alert-danger" role="alert">
+                    <i class="fas fa-exclamation-circle mr-2"></i>
+                    <span th:text="${error}"></span>
+                </div>
+
+                <div class="row justify-content-center">
+                    <div class="col-md-10">
+                        <!-- Card for the form -->
+                        <div class="fancy-card card-hover-shadow">
+                            <form th:action="@{/coordinador/calificar}" th:object="${resultado}" method="post">
+                                <!-- Incluir id solo para ediciones -->
+                                <input th:if="${resultado.id != null}" type="hidden" th:field="*{id}">
+                                <input type="hidden" th:field="*{estudiante.id}">
+
+                                <div class="form-group row">
+                                    <label for="puntajeTotal" class="col-sm-3 col-form-label"><i class="fas fa-star mr-2"></i>Puntaje Total (0-300):</label>
+                                    <div class="col-sm-3">
+                                        <input type="number" th:field="*{puntajeTotal}" class="form-control" id="puntajeTotal" min="0" max="300" required oninput="calcularNivel(this, 'nivelPuntaje')">
+                                    </div>
+                                    <label for="nivelPuntaje" class="col-sm-3 col-form-label"><i class="fas fa-level-up-alt mr-2"></i>Nivel:</label>
+                                    <div class="col-sm-3">
+                                        <input type="text" th:field="*{nivelPuntaje}" class="form-control" id="nivelPuntaje" readonly>
+                                    </div>
+                                </div>
+
+                                <div class="form-group row">
+                                    <label for="comunicacionEscritaPuntaje" class="col-sm-3 col-form-label"><i class="fas fa-pen mr-2"></i>Comunicación Escrita (0-300):</label>
+                                    <div class="col-sm-3">
+                                        <input type="number" th:field="*{comunicacionEscritaPuntaje}" class="form-control" id="comunicacionEscritaPuntaje" min="0" max="300" oninput="calcularNivel(this, 'comunicacionEscritaLevel')">
+                                    </div>
+                                    <label for="comunicacionEscritaLevel" class="col-sm-3 col-form-label"><i class="fas fa-level-up-alt mr-2"></i>Nivel:</label>
+                                    <div class="col-sm-3">
+                                        <input type="text" th:field="*{comunicacionEscritaLevel}" class="form-control" id="comunicacionEscritaLevel" readonly>
+                                    </div>
+                                </div>
+
+                                <div class="form-group row">
+                                    <label for="razonamientoPuntaje" class="col-sm-3 col-form-label"><i class="fas fa-brain mr-2"></i>Razonamiento (0-300):</label>
+                                    <div class="col-sm-3">
+                                        <input type="number" th:field="*{razonamientoPuntaje}" class="form-control" id="razonamientoPuntaje" min="0" max="300" oninput="calcularNivel(this, 'razonamientoLevel')">
+                                    </div>
+                                    <label for="razonamientoLevel" class="col-sm-3 col-form-label"><i class="fas fa-level-up-alt mr-2"></i>Nivel:</label>
+                                    <div class="col-sm-3">
+                                        <input type="text" th:field="*{razonamientoLevel}" class="form-control" id="razonamientoLevel" readonly>
+                                    </div>
+                                </div>
+
+                                <div class="form-group row">
+                                    <label for="lecturaCriticaPuntaje" class="col-sm-3 col-form-label"><i class="fas fa-book-reader mr-2"></i>Lectura Crítica (0-300):</label>
+                                    <div class="col-sm-3">
+                                        <input type="number" th:field="*{lecturaCriticaPuntaje}" class="form-control" id="lecturaCriticaPuntaje" min="0" max="300" oninput="calcularNivel(this, 'lecturaCriticaLevel')">
+                                    </div>
+                                    <label for="lecturaCriticaLevel" class="col-sm-3 col-form-label"><i class="fas fa-level-up-alt mr-2"></i>Nivel:</label>
+                                    <div class="col-sm-3">
+                                        <input type="text" th:field="*{lecturaCriticaLevel}" class="form-control" id="lecturaCriticaLevel" readonly>
+                                    </div>
+                                </div>
+
+                                <div class="form-group row">
+                                    <label for="competenciasPuntaje" class="col-sm-3 col-form-label"><i class="fas fa-users-cog mr-2"></i>Competencias (0-300):</label>
+                                    <div class="col-sm-3">
+                                        <input type="number" th:field="*{competenciasPuntaje}" class="form-control" id="competenciasPuntaje" min="0" max="300" oninput="calcularNivel(this, 'competenciasLevel')">
+                                    </div>
+                                    <label for="competenciasLevel" class="col-sm-3 col-form-label"><i class="fas fa-level-up-alt mr-2"></i>Nivel:</label>
+                                    <div class="col-sm-3">
+                                        <input type="text" th:field="*{competenciasLevel}" class="form-control" id="competenciasLevel" readonly>
+                                    </div>
+                                </div>
+
+                                <div class="form-group row">
+                                    <label for="inglesPuntaje" class="col-sm-3 col-form-label"><i class="fas fa-language mr-2"></i>Inglés (0-300):</label>
+                                    <div class="col-sm-3">
+                                        <input type="number" th:field="*{inglesPuntaje}" class="form-control" id="inglesPuntaje" min="0" max="300" oninput="calcularNivel(this, 'inglesLevel'); calcularNivelIngles(this, 'nivelingles')">
+                                    </div>
+                                    <label for="inglesLevel" class="col-sm-3 col-form-label"><i class="fas fa-level-up-alt mr-2"></i>Nivel:</label>
+                                    <div class="col-sm-3">
+                                        <input type="text" th:field="*{inglesLevel}" class="form-control" id="inglesLevel" readonly>
+                                    </div>
+                                </div>
+
+                                <div class="form-group row">
+                                    <label for="nivelingles" class="col-sm-3 col-form-label"><i class="fas fa-globe mr-2"></i>Nivel de Inglés (A1/B1):</label>
+                                    <div class="col-sm-9">
+                                        <input type="text" th:field="*{nivelingles}" class="form-control" id="nivelingles" readonly>
+                                    </div>
+                                </div>
+
+                                <div class="form-group row">
+                                    <label for="formularioProyectosIngenieriaPuntaje" class="col-sm-3 col-form-label"><i class="fas fa-project-diagram mr-2"></i>Proyectos Ingeniería (0-300):</label>
+                                    <div class="col-sm-3">
+                                        <input type="number" th:field="*{formularioProyectosIngenieriaPuntaje}" class="form-control" id="formularioProyectosIngenieriaPuntaje" min="0" max="300" oninput="calcularNivel(this, 'formularioProyectosIngenieriaLevel')">
+                                    </div>
+                                    <label for="formularioProyectosIngenieriaLevel" class="col-sm-3 col-form-label"><i class="fas fa-level-up-alt mr-2"></i>Nivel:</label>
+                                    <div class="col-sm-3">
+                                        <input type="text" th:field="*{formularioProyectosIngenieriaLevel}" class="form-control" id="formularioProyectosIngenieriaLevel" readonly>
+                                    </div>
+                                </div>
+
+                                <div class="form-group row">
+                                    <label for="pensamientoCientificoPuntaje" class="col-sm-3 col-form-label"><i class="fas fa-flask mr-2"></i>Pensamiento Científico (0-300):</label>
+                                    <div class="col-sm-3">
+                                        <input type="number" th:field="*{pensamientoCientificoPuntaje}" class="form-control" id="pensamientoCientificoPuntaje" min="0" max="300" oninput="calcularNivel(this, 'pensamientoCientificoLevel')">
+                                    </div>
+                                    <label for="pensamientoCientificoLevel" class="col-sm-3 col-form-label"><i class="fas fa-level-up-alt mr-2"></i>Nivel:</label>
+                                    <div class="col-sm-3">
+                                        <input type="text" th:field="*{pensamientoCientificoLevel}" class="form-control" id="pensamientoCientificoLevel" readonly>
+                                    </div>
+                                </div>
+
+                                <div class="form-group row">
+                                    <label for="diseñoSoftwarePuntaje" class="col-sm-3 col-form-label"><i class="fas fa-code mr-2"></i>Diseño Software (0-300):</label>
+                                    <div class="col-sm-3">
+                                        <input type="number" th:field="*{diseñoSoftwarePuntaje}" class="form-control" id="diseñoSoftwarePuntaje" min="0" max="300" oninput="calcularNivel(this, 'diseñoSoftwareLevel')">
+                                    </div>
+                                    <label for="diseñoSoftwareLevel" class="col-sm-3 col-form-label"><i class="fas fa-level-up-alt mr-2"></i>Nivel:</label>
+                                    <div class="col-sm-3">
+                                        <input type="text" th:field="*{diseñoSoftwareLevel}" class="form-control" id="diseñoSoftwareLevel" readonly>
+                                    </div>
+                                </div>
+
+                                <div class="form-group row">
+                                    <label for="inglesGeneralLevel" class="col-sm-3 col-form-label"><i class="fas fa-globe-americas mr-2"></i>Nivel General de Inglés:</label>
+                                    <div class="col-sm-9">
+                                        <input type="text" th:field="*{inglesGeneralLevel}" class="form-control" id="inglesGeneralLevel">
+                                    </div>
+                                </div>
+
+                                <div class="text-center mt-4">
+                                    <button type="submit" class="btn-fancy">
+                                        <i class="fas fa-save mr-2"></i>Guardar Calificación
+                                    </button>
+                                    <a th:href="@{/coordinador/dashboard}" class="btn-secondari">
+                                        <i class="fas fa-times mr-2"></i>Cancelar
+                                    </a>
+                                </div>
+                            </form>
+                        </div>
+
+                        <!-- Info Box -->
+                        <div class="info-box box-fade-in mt-4">
+                            <h4><i class="fas fa-info-circle mr-2"></i>Instrucciones</h4>
+                            <p>Ingresa los puntajes (0-300) para cada categoría. Los niveles se calcularán automáticamente. Asegúrate de guardar los cambios antes de salir.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="site-footer mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 text-center">
+                    <p>© 2025 ICFES - Instituto Colombiano para la Evaluación de la Educación</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts de Bootstrap -->
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.4/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+    <!-- JavaScript para cálculos de nivel -->
+    <script>
+        function calcularNivel(input, nivelId) {
+            const puntaje = parseInt(input.value) || 0;
+            let nivel;
+            if (puntaje >= 191 && puntaje <= 300) {
+                nivel = "Nivel 4";
+            } else if (puntaje >= 156 && puntaje <= 190) {
+                nivel = "Nivel 3";
+            } else if (puntaje >= 126 && puntaje <= 155) {
+                nivel = "Nivel 2";
+            } else if (puntaje >= 0 && puntaje <= 125) {
+                nivel = "Nivel 1";
+            } else {
+                nivel = "Error";
+            }
+            document.getElementById(nivelId).value = nivel;
+        }
+
+        function calcularNivelIngles(input, nivelId) {
+            const puntaje = parseInt(input.value) || 0;
+            let nivel;
+            if (puntaje > 200) {
+                nivel = "B1";
+            } else if (puntaje >= 100 && puntaje <= 200) {
+                nivel = "A2";
+            } else if (puntaje >= 0 && puntaje <= 100) {
+                nivel = "A1";
+            } else {
+                nivel = "Error";
+            }
+            document.getElementById(nivelId).value = nivel;
+        }
+
+        document.addEventListener("DOMContentLoaded", function() {
+            const inputs = [
+                { puntajeId: "puntajeTotal", nivelId: "nivelPuntaje" },
+                { puntajeId: "comunicacionEscritaPuntaje", nivelId: "comunicacionEscritaLevel" },
+                { puntajeId: "razonamientoPuntaje", nivelId: "razonamientoLevel" },
+                { puntajeId: "lecturaCriticaPuntaje", nivelId: "lecturaCriticaLevel" },
+                { puntajeId: "competenciasPuntaje", nivelId: "competenciasLevel" },
+                { puntajeId: "inglesPuntaje", nivelId: "inglesLevel" },
+                { puntajeId: "formularioProyectosIngenieriaPuntaje", nivelId: "formularioProyectosIngenieriaLevel" },
+                { puntajeId: "pensamientoCientificoPuntaje", nivelId: "pensamientoCientificoLevel" },
+                { puntajeId: "diseñoSoftwarePuntaje", nivelId: "diseñoSoftwareLevel" }
+            ];
+            inputs.forEach(({ puntajeId, nivelId }) => {
+                const input = document.getElementById(puntajeId);
+                if (input && input.value) {
+                    calcularNivel(input, nivelId);
+                }
+            });
+            // Calcular nivel de inglés al cargar
+            const inglesInput = document.getElementById("inglesPuntaje");
+            if (inglesInput && inglesInput.value) {
+                calcularNivelIngles(inglesInput, "nivelingles");
+            }
+        });
+    </script>
+</body>
+</html>

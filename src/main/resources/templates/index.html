@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bienvenido a Pruebas TYT</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <link href="/css/styles.css" rel="stylesheet" th:href="@{/styles.css}">
+    <link href="/css/animations.css" rel="stylesheet" th:href="@{/animations.css}">
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</head>
+<body>
+    <!-- Subtle background particle effect canvas -->
+    <canvas id="particleCanvas" class="particle-bg"></canvas>
+
+    <!-- Header with government logo and language options -->
+    <header class="government-header animate-fade-in">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-md-6">
+                    <a href="/" class="gov-logo animate-hover-scale">
+                        <img src="/logo-gov-co.png" alt="GOV.CO">
+                    </a>
+                </div>
+                <div class="col-md-6 text-right"></div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ICFES Logo and Search Bar -->
+    <div class="icfes-header animate-slide-in">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <a href="/" class="icfes-logo animate-hover-scale">
+                        <img src="/logo-icfes.svg" alt="ICFES">
+                    </a>
+                </div>
+                <div class="col-md-6">
+                    <div class="search-container animate-slide-right">
+                        <div class="input-group">
+                            <div class="input-group-append"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation Menu -->
+    <nav class="main-nav animate-fade-in">
+        <div class="container">
+            <ul class="nav-menu">
+                <li><a href="#" class="nav-link animate-underline"><i class="fas fa-home"></i> Inicio</a></li>
+                <li><a href="/coordinador/login" class="nav-link animate-underline"><i class="fas fa-file"></i> Iniciar sesión como Coordinador</a></li>
+                <li><a href="/estudiante/login" class="nav-link animate-underline"><i class="fas fa-users"></i> Iniciar sesión como Estudiante</a></li>
+				<li><a href="/Requisitos" class="nav-link animate-underline"><i class="fas fa-file"></i> Requisitos</a></li>
+				<li><a href="/Historias" class="nav-link animate-underline"><i class="fas fa-file"></i> historias</a></li>
+                <li><a href="https://www.icfes.gov.co/participacion-ciudadana/participacion-para-la-identificacion-de-problemas-y-diagnostico-de-necesidades/" class="nav-link animate-underline"><i class="fas fa-hands-helping"></i> Participa</a></li>
+                <li><a href="/barney" class="nav-link animate-underline"><i class="fas fa-building"></i> Para JBarney</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Carousel -->
+    <div id="mainCarousel" class="carousel slide animate-carousel" data-ride="carousel">
+        <ol class="carousel-indicators">
+            <li data-target="#mainCarousel" data-slide-to="0" class="active"></li>
+            <li data-target="#mainCarousel" data-slide-to="1"></li>
+            <li data-target="#mainCarousel" data-slide-to="2"></li>
+            <li data-target="#mainCarousel" data-slide-to="3"></li>
+        </ol>
+        <div class="carousel-inner">
+            <!-- First slide - Registration announcement -->
+            <div class="carousel-item active">
+                <div class="container">
+                    <div class="row carousel-content">
+                        <div class="col-md-6">
+                            <div class="carousel-text animate-text-slide">
+                                <h1 class="announcement-title">¡Llegó el momento!</h1>
+                                <p class="announcement-text">Ya puedes realizar el registro y recaudo ordinario para el examen Saber 11 calendario A, Pre Saber y Validación del Bachillerato Académico.</p>
+                                <a href="#" class="btn-fancy btn-shine animate-button">Haz clic aquí</a>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="carousel-image animate-image-zoom">
+                                <img src="/student-image.png" alt="Estudiante" class="img-fluid">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Second slide -->
+            <div class="carousel-item">
+                <div class="container">
+                    <div class="row carousel-content">
+                        <div class="col-md-6">
+                            <div class="carousel-text animate-text-slide">
+                                <h1 class="announcement-title">Pruebas TYT</h1>
+                                <p class="announcement-text">Prepárate para las pruebas TYT con nuestros recursos de estudio y simulacros.</p>
+                                <a href="#" class="btn-fancy btn-shine animate-button">Más información</a>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="carousel-image animate-image-zoom">
+                                <img src="/tyt-image.png" alt="Pruebas TYT" class="img-fluid">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Third slide -->
+            <div class="carousel-item">
+                <div class="container">
+                    <div class="row carousel-content">
+                        <div class="col-md-6">
+                            <div class="carousel-text animate-text-slide">
+                                <h1 class="announcement-title">Simulacros Gratuitos</h1>
+                                <p class="announcement-text">Participa en nuestros simulacros gratuitos para mejorar tus habilidades y confianza.</p>
+                                <a href="#" class="btn-fancy btn-shine animate-button">Únete ahora</a>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="carousel-image animate-image-zoom">
+                                <img src="/simulacro-image.png" alt="Simulacros" class="img-fluid">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Fourth slide -->
+            <div class="carousel-item">
+                <div class="container">
+                    <div class="row carousel-content">
+                        <div class="col-md-6">
+                            <div class="carousel-text animate-text-slide">
+                                <h1 class="announcement-title">Resultados Rápidos</h1>
+                                <p class="announcement-text">Consulta tus resultados de las pruebas TYT de forma rápida y segura.</p>
+                                <a href="#" class="btn-fancy btn-shine animate-button">Ver resultados</a>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="carousel-image animate-image-zoom">
+                                <img src="/results-image.png" alt="Resultados" class="img-fluid">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <a class="carousel-control-prev animate-control" href="#mainCarousel" role="button" data-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="sr-only">Previous</span>
+        </a>
+        <a class="carousel-control-next animate-control" href="#mainCarousel" role="button" data-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="sr-only">Next</span>
+        </a>
+    </div>
+
+    <!-- User Role Selection -->
+    <div class="role-selection animate-section">
+        <div class="container text-center mt-5">
+            <h1 class="animate-title">Bienvenido a Pruebas TYT</h1>
+            <p class="animate-subtitle">Selecciona tu rol para continuar:</p>
+            <div class="mt-4 parent">
+                <div class="fancy-card card-hover-effect animate-card" data-delay="0.2s">
+                    <a href="/estudiante/login" class="btn-fancy btn-shine animate-button">Estudiante</a>
+                </div>
+                <div class="fancy-card card-hover-effect animate-card" data-delay="0.4s">
+                    <a href="/coordinador/login" class="btn-fancy btn-shine animate-button">Coordinador</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="site-footer mt-5 animate-footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 text-center">
+                    <p>© 2025 ICFES - Instituto Colombiano para la Evaluación de la Educación</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Particle background effect
+        const canvas = document.getElementById('particleCanvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        const particles = [];
+        const particleCount = 100;
+
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2 + 1;
+                this.speedX = Math.random() * 0.5 - 0.25;
+                this.speedY = Math.random() * 0.5 - 0.25;
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                if (this.size > 0.2) this.size -= 0.01;
+                if (this.x < 0 || this.x > canvas.width) this.speedX *= -1;
+                if (this.y < 0 || this.y > canvas.height) this.speedY *= -1;
+            }
+            draw() {
+                ctx.fillStyle = 'rgba(21, 101, 192, 0.3)';
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        function initParticles() {
+            for (let i = 0; i < particleCount; i++) {
+                particles.push(new Particle());
+            }
+        }
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(particle => {
+                particle.update();
+                particle.draw();
+            });
+            requestAnimationFrame(animateParticles);
+        }
+
+        initParticles();
+        animateParticles();
+
+        // Resize canvas on window resize
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+
+        // Scroll-based animations
+        window.addEventListener('scroll', () => {
+            document.querySelectorAll('.animate-section, .animate-footer').forEach(el => {
+                const rect = el.getBoundingClientRect();
+                if (rect.top < window.innerHeight * 0.8) {
+                    el.classList.add('visible');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
